@@ -743,7 +743,6 @@
     <div class="brand-title">은미님의 단어장 <span class="badge-n3">N3</span></div>
     <div class="header-stats">
       <span>복습 <strong id="stat-due">0</strong></span>
-      <span>평균 <strong id="stat-avg-sec">-</strong></span>
       <span>암기 <strong id="stat-mastered">0/0</strong></span>
     </div>
   </header>
@@ -3543,6 +3542,8 @@ let recordDeckFilter = "ALL";
 let currentFilter = "all";
 let currentCard = null;
 let studyActive = false;
+let extraReviewMode = false;
+let extraSeenIds = new Set();
 let cardStartMs = 0;
 let frozenThinkSec = null;
 let sessionStartMs = null;
@@ -3628,7 +3629,6 @@ function updateStats() {
   });
 
   document.getElementById("stat-due").textContent = dueCount;
-  document.getElementById("stat-avg-sec").textContent = totalHist ? (Math.round((totalSec / totalHist) * 10) / 10) + "s" : "-";
   document.getElementById("stat-mastered").textContent = masteredCount + "/" + words.length;
 }
 
@@ -3684,9 +3684,15 @@ function startTimer() {
 
 function pickNextCard(forceAny = false) {
   const words = getStudyPoolWords();
+  if (words.length === 0) return null;
+  if (forceAny || extraReviewMode) {
+    let pool = words.filter(w => !extraSeenIds.has(w.id));
+    if (pool.length === 0) return null;
+    pool.sort((a, b) => getWordState(a.id).due - getWordState(b.id));
+    return pool[0];
+  }
   const now = Date.now();
   let pool = words.filter(w => getWordState(w.id).due <= now);
-  if (pool.length === 0 && forceAny) pool = words;
   if (pool.length === 0) return null;
   pool.sort((a, b) => getWordState(a.id).due - getWordState(b.id));
   return pool[0];
@@ -3735,8 +3741,9 @@ function bindRatingButtons(wasCorrectFn) {
       stopTimer();
       const sec = getElapsedSec();
       const rating = Number(btn.getAttribute("data-rate"));
+      if (extraReviewMode) extraSeenIds.add(currentCard.id);
       recordReview(currentCard.id, rating, sec, wasCorrectFn());
-      renderStudyCard(false);
+      renderStudyCard(extraReviewMode);
     };
   });
 }
@@ -3756,13 +3763,28 @@ function renderStudyCard(forceAny = false) {
       <div class="study-card empty-done">
         <h3>${deckLabel}</h3>
         <p>${pool.length}개 단어 중 오늘 복습할 단어가 <strong>${dueCount}개</strong> 있어요.<br>시작을 누르면 이번 학습 시간이 측정됩니다.</p>
-        <button class="submit-btn" id="btn-start-study" style="width:100%;">공부 시작하기</button>
+        ${dueCount > 0 ? `<button class="submit-btn" id="btn-start-study" style="width:100%;">공부 시작하기</button>` : ""}
+        ${pool.length > 0 ? `<button class="${dueCount > 0 ? "next-btn" : "submit-btn"}" id="btn-start-extra" style="width:100%;${dueCount > 0 ? "margin-top:8px;" : ""}">전체 다시 풀기 (${pool.length}개)</button>` : ""}
       </div>
     `;
-    document.getElementById("btn-start-study").onclick = () => {
-      studyActive = true;
-      renderStudyCard(dueCount === 0 && pool.length > 0);
-    };
+    const btnStart = document.getElementById("btn-start-study");
+    if (btnStart) {
+      btnStart.onclick = () => {
+        extraReviewMode = false;
+        extraSeenIds.clear();
+        studyActive = true;
+        renderStudyCard(false);
+      };
+    }
+    const btnExtra = document.getElementById("btn-start-extra");
+    if (btnExtra) {
+      btnExtra.onclick = () => {
+        extraReviewMode = true;
+        extraSeenIds.clear();
+        studyActive = true;
+        renderStudyCard(true);
+      };
+    }
     return;
   }
   currentCard = pickNextCard(forceAny);
@@ -3790,7 +3812,11 @@ function renderStudyCard(forceAny = false) {
         <button class="next-btn" id="btn-study-extra">한 번 더 복습하기</button>
       </div>
     `;
-    document.getElementById("btn-study-extra").onclick = () => renderStudyCard(true);
+    document.getElementById("btn-study-extra").onclick = () => {
+      extraReviewMode = true;
+      extraSeenIds.clear();
+      renderStudyCard(true);
+    };
     return;
   }
 
