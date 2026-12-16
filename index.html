@@ -767,7 +767,7 @@
       </div>
       <div class="timer-pill" id="live-timer">
         <span class="timer-dot"></span>
-        <span id="timer-text">0.0s</span>
+        <span id="timer-text">00:00</span>
       </div>
     </div>
 
@@ -3544,8 +3544,10 @@ let currentFilter = "all";
 let currentCard = null;
 let studyActive = false;
 let cardStartMs = 0;
-let timerHandle = null;
 let frozenThinkSec = null;
+let sessionStartMs = null;
+let sessionElapsedMs = 0;
+let sessionTimerHandle = null;
 let quizAnswered = false;
 let quizCorrect = false;
 let revealed = false;
@@ -3556,20 +3558,25 @@ function formatInterval(days) {
   return Math.round(days) + "일";
 }
 
-function nextIntervalDays(st, rating, thinkSec) {
+function nextIntervalDays(st, rating) {
   if (rating === 0) return 0;
   if (rating === 1) return 1 / 24; // 1시간
-  const ease = st.ease || 2.5;
-  let iv2 = st.interval <= 0 ? 6 / 24 : Math.max(6 / 24, st.interval * ease);
-  if (thinkSec > 6) iv2 = Math.max(6 / 24, iv2 * 0.7);
-  iv2 = Math.min(60, Math.round(iv2 * 1000) / 1000);
-  if (rating === 2) return iv2;
-  let iv3 = st.interval <= 0 ? 2 : Math.max(2, st.interval * ease * 1.25);
-  iv3 = Math.min(60, Math.round(iv3 * 1000) / 1000);
-  if (iv2 >= 1 && Math.round(iv3) <= Math.round(iv2)) {
-    iv3 = Math.min(60, Math.round(iv2) + 1);
+  const iv = st.interval || 0;
+  if (rating === 2) {
+    // 고민 정답: 6시간 -> 1일 -> 3일 -> 7일 -> 9일 -> 11일 ... 최대 30일
+    if (iv < 0.24) return 6 / 24;
+    if (iv < 0.99) return 1;
+    if (iv < 2.99) return 3;
+    if (iv < 6.99) return 7;
+    return Math.min(30, Math.round(iv) + 2);
   }
-  return iv3;
+  // 보자마자: 2일 -> 5일 -> 10일 -> 17일 -> 27일 -> 최대 30일
+  if (iv < 1.99) return 2;
+  if (iv < 4.99) return 5;
+  if (iv < 9.99) return 10;
+  if (iv < 16.99) return 17;
+  if (iv < 26.99) return 27;
+  return 30;
 }
 
 function computeMastery(st) {
@@ -3625,8 +3632,41 @@ function updateStats() {
   document.getElementById("stat-mastered").textContent = masteredCount + "/" + words.length;
 }
 
+function formatSessionMMSS(ms) {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const mm = String(Math.floor(totalSec / 60)).padStart(2, "0");
+  const ss = String(totalSec % 60).padStart(2, "0");
+  return mm + ":" + ss;
+}
+
+function updateSessionTimerUI() {
+  const txt = document.getElementById("timer-text");
+  if (!txt) return;
+  const elapsed = sessionElapsedMs + (sessionStartMs ? (Date.now() - sessionStartMs) : 0);
+  txt.textContent = formatSessionMMSS(elapsed);
+}
+
+function ensureSessionTimerRunning() {
+  if (!sessionStartMs) sessionStartMs = Date.now();
+  updateSessionTimerUI();
+  if (!sessionTimerHandle) {
+    sessionTimerHandle = setInterval(updateSessionTimerUI, 500);
+  }
+}
+
+function pauseSessionTimer() {
+  if (sessionStartMs) {
+    sessionElapsedMs += Date.now() - sessionStartMs;
+    sessionStartMs = null;
+  }
+  if (sessionTimerHandle) {
+    clearInterval(sessionTimerHandle);
+    sessionTimerHandle = null;
+  }
+}
+
 function stopTimer() {
-  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  // 카드 타이머는 백그라운드 측정만 유지하고, 상단 표시는 세션 누적 시간을 유지
 }
 
 function getElapsedSec() {
@@ -3635,19 +3675,11 @@ function getElapsedSec() {
 }
 
 function startTimer() {
-  stopTimer();
   frozenThinkSec = null;
   cardStartMs = performance.now();
   const pill = document.getElementById("live-timer");
-  const txt = document.getElementById("timer-text");
-  pill.classList.remove("slow", "hard");
-  txt.textContent = "0.0s";
-  timerHandle = setInterval(() => {
-    const sec = (performance.now() - cardStartMs) / 1000;
-    txt.textContent = sec.toFixed(1) + "s";
-    if (sec >= 6) { pill.classList.add("hard"); pill.classList.remove("slow"); }
-    else if (sec >= 2.5) { pill.classList.add("slow"); }
-  }, 100);
+  if (pill) pill.classList.remove("slow", "hard");
+  ensureSessionTimerRunning();
 }
 
 function pickNextCard(forceAny = false) {
@@ -3715,7 +3747,7 @@ function renderStudyCard(forceAny = false) {
   const stage = document.getElementById("study-stage");
   if (!studyActive) {
     stopTimer();
-    document.getElementById("timer-text").textContent = "대기";
+    document.getElementById("timer-text").textContent = sessionElapsedMs > 0 ? formatSessionMMSS(sessionElapsedMs) : "대기";
     const pool = getStudyPoolWords();
     const now = Date.now();
     const dueCount = pool.filter(w => getWordState(w.id).due <= now).length;
@@ -3739,7 +3771,7 @@ function renderStudyCard(forceAny = false) {
     stopTimer();
     const totalCount = getAllWords().length;
     if (totalCount === 0) {
-      document.getElementById("timer-text").textContent = "대기";
+      document.getElementById("timer-text").textContent = sessionElapsedMs > 0 ? formatSessionMMSS(sessionElapsedMs) : "대기";
       stage.innerHTML = `
         <div class="study-card empty-done">
           <h3>단어장이 비어 있어요</h3>
@@ -3797,8 +3829,7 @@ function renderStudyCard(forceAny = false) {
         revealed = true;
         stopTimer();
         frozenThinkSec = Math.round(((performance.now() - cardStartMs) / 1000) * 10) / 10;
-        document.getElementById("timer-text").textContent = frozenThinkSec.toFixed(1) + "s";
-        document.getElementById("dock-status").textContent = "고민 시간 " + frozenThinkSec.toFixed(1) + "초 기록됨";
+        document.getElementById("dock-status").textContent = "뜻 확인 완료 · 아는 정도를 눌러 주세요";
         document.getElementById("flash-kana").textContent = currentCard.kana;
         document.getElementById("answer-slot").innerHTML = `
           <div class="word-meaning">${currentCard.meaning}</div>
@@ -3847,7 +3878,6 @@ function renderStudyCard(forceAny = false) {
         quizAnswered = true;
         stopTimer();
         frozenThinkSec = Math.round(((performance.now() - cardStartMs) / 1000) * 10) / 10;
-        document.getElementById("timer-text").textContent = frozenThinkSec.toFixed(1) + "s";
         const pickedId = btn.getAttribute("data-id");
         quizCorrect = pickedId === currentCard.id;
 
@@ -3894,7 +3924,7 @@ function recordReview(id, rating, sec, wasCorrect) {
 
 function switchTab(target) {
   if (target !== "study") {
-    stopTimer();
+    pauseSessionTimer();
     studyActive = false;
   }
   document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.getAttribute("data-tab") === target));
