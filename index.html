@@ -3564,20 +3564,13 @@ function nextIntervalDays(st, rating) {
   if (rating === 1) return 1 / 24; // 1시간
   const iv = st.interval || 0;
   if (rating === 2) {
-    // 고민 정답: 6시간 -> 1일 -> 2일 -> 3일 -> 4일 ... 최대 30일
+    // 고민 정답: 6시간 -> 1일 -> 이후 계속 1일 고정
     if (iv < 0.24) return 6 / 24;
-    if (iv < 0.99) return 1;
-    return Math.min(30, Math.round(iv) + 1);
+    return 1;
   }
-  // 보자마자: 2일 -> 4일 -> 7일 -> 11일 -> 16일 -> 22일 -> 29일 -> 최대 30일
-  if (iv < 1.99) return 2;
-  if (iv < 3.99) return 4;
-  if (iv < 6.99) return 7;
-  if (iv < 10.99) return 11;
-  if (iv < 15.99) return 16;
-  if (iv < 21.99) return 22;
-  if (iv < 28.99) return 29;
-  return 30;
+  // 보자마자: 2일 x 10번 -> 3일 x 10번 -> 4일 x 10번 ... (최대 30일)
+  const ec = st.easyCount || 0;
+  return Math.min(30, 2 + Math.floor(ec / 10));
 }
 
 function computeMastery(st) {
@@ -3937,12 +3930,17 @@ function recordReview(id, rating, sec, wasCorrect) {
   const history = Array.isArray(st.history) ? st.history.slice(-19) : [];
   history.push({ ts: now, mode: currentMode, sec, rating, correct: wasCorrect });
 
+  let nextEasyCount = st.easyCount || 0;
+  if (rating === 3) nextEasyCount += 1;
+  else if (rating <= 1) nextEasyCount = 0;
+
   saveWordState(id, {
     interval: ivDays,
     ease: Math.round(ease * 100) / 100,
     due: nextDue,
     reps: (st.reps || 0) + 1,
     lapses: (st.lapses || 0) + (rating === 0 ? 1 : 0),
+    easyCount: nextEasyCount,
     mastery: rating,
     history
   });
