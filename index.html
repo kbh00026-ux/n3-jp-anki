@@ -1,0 +1,4179 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="N3 일본어 안키">
+<title>N3 일본어 안키</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F2EDE4;
+    --ink: #1C1B18;
+    --ink-2: #5E5A52;
+    --ink-3: #8F897E;
+    --border: #E5DEC9;
+    --accent: #2D4F7C;
+    --accent-soft: #E9EFF7;
+    --vermilion: #C84B31;
+    --vermilion-soft: #FCECE8;
+    --amber: #B9770E;
+    --amber-soft: #FDF3E1;
+    --sage: #2E7D5B;
+    --sage-soft: #E7F4EE;
+    --shadow: 0 6px 20px rgba(28, 27, 24, 0.06), 0 1px 3px rgba(28, 27, 24, 0.04);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141619;
+      --surface: #1D2025;
+      --surface-2: #262A31;
+      --ink: #F2EFE9;
+      --ink-2: #ABA59A;
+      --ink-3: #777269;
+      --border: #2F343D;
+      --accent: #6E9BE0;
+      --accent-soft: #1F2B3D;
+      --vermilion: #E8745B;
+      --vermilion-soft: #36201C;
+      --amber: #E5A93B;
+      --amber-soft: #332917;
+      --sage: #58B88C;
+      --sage-soft: #1A3026;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.4;
+    height: 100%;
+  }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    height: 100dvh;
+    padding: 10px 14px calc(70px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+  }
+  .app.scrollable {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .badge-n3 {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .header-stats {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .nav-tab {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 4px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  #tab-study {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .mode-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .deck-select-mini {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+    max-width: 120px;
+    text-overflow: ellipsis;
+  }
+  .mode-pill-group {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .mode-pill {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mode-pill.active {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    flex-shrink: 0;
+  }
+  .timer-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+    animation: pulse 1.6s infinite;
+  }
+  .timer-pill.slow .timer-dot { background: var(--amber); }
+  .timer-pill.hard .timer-dot { background: var(--vermilion); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  #study-stage {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 8px;
+  }
+
+  .study-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 14px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .study-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--vermilion));
+    opacity: 0.85;
+  }
+
+  .card-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+    flex-shrink: 0;
+  }
+  .mastery-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .mastery-chip.m0 { background: var(--vermilion-soft); color: var(--vermilion); }
+  .mastery-chip.m1 { background: var(--amber-soft); color: var(--amber); }
+  .mastery-chip.m2 { background: var(--accent-soft); color: var(--accent); }
+  .mastery-chip.m3 { background: var(--sage-soft); color: var(--sage); }
+
+  .flash-tap-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    padding: 2px 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .word-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .speak-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .speak-btn:active { transform: scale(0.95); }
+
+  .word-kanji {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .word-kana {
+    font-size: 14.5px;
+    color: var(--accent);
+    font-weight: 600;
+    min-height: 19px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .answer-slot {
+    width: 100%;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+  }
+  .tap-hint {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    margin-top: 6px;
+  }
+  .word-meaning {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .example-compact {
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    width: 100%;
+    text-align: left;
+    font-size: 12px;
+  }
+  .example-ja { font-weight: 600; }
+  .example-ko { font-size: 11px; color: var(--ink-2); margin-top: 1px; }
+
+  .kanji-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 6px;
+    text-align: left;
+  }
+  .kanji-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 9px;
+  }
+  .kanji-glyph {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 30px;
+    text-align: center;
+    color: var(--ink);
+  }
+  .kanji-info { min-width: 0; flex: 1; }
+
+  .kanji-head-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .kanji-rad {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #EAE6DC;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .kanji-mem {
+    margin-top: 6px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: rgba(47, 107, 79, 0.08);
+    color: var(--accent, #2F6B4F);
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  .kanji-mean {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kanji-reads { font-size: 10.5px; color: var(--ink-2); line-height: 1.3; margin-top: 1px; }
+  .read-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    margin-right: 3px;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .quiz-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quiz-btn.correct { border-color: var(--sage); background: var(--sage-soft); color: var(--sage); }
+  .quiz-btn.wrong { border-color: var(--vermilion); background: var(--vermilion-soft); color: var(--vermilion); }
+  .quiz-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    width: 19px; height: 19px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .quiz-kanji-after { margin-top: 6px; overflow-y: auto; min-height: 0; }
+
+  .rating-dock {
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+  }
+  .rating-dock-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+    padding: 0 2px;
+  }
+  .rating-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .rate-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    padding: 8px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .rate-btn:active { transform: scale(0.97); }
+  .rate-btn strong { font-size: 12px; letter-spacing: -0.02em; }
+  .rate-btn span { font-size: 10px; color: var(--ink-3); font-family: "JetBrains Mono", monospace; }
+  .rate-btn.r0 { border-color: var(--vermilion); background: var(--vermilion-soft); }
+  .rate-btn.r0 strong { color: var(--vermilion); }
+  .rate-btn.r1 { border-color: var(--amber); background: var(--amber-soft); }
+  .rate-btn.r1 strong { color: var(--amber); }
+  .rate-btn.r2 { border-color: var(--accent); background: var(--accent-soft); }
+  .rate-btn.r2 strong { color: var(--accent); }
+  .rate-btn.r3 { border-color: var(--sage); background: var(--sage-soft); }
+  .rate-btn.r3 strong { color: var(--sage); }
+
+  /* DECKS TAB */
+  .deck-list { display: flex; flex-direction: column; gap: 10px; }
+  .deck-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .deck-card.selected { border-color: var(--accent); }
+  .deck-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .deck-name { font-size: 16px; font-weight: 700; }
+  .deck-counts {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    margin: 8px 0 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--sage);
+    border-radius: 999px;
+    transition: width 0.2s;
+  }
+
+  .deck-edit-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    align-items: center;
+  }
+  .deck-edit-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 13px;
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .deck-btn.danger {
+    color: #c53030;
+    border-color: #feb2b2;
+    background: #fff5f5;
+  }
+  .deck-btn.danger-solid {
+    color: #fff;
+    border-color: #c53030;
+    background: #c53030;
+  }
+  .deck-sub-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .deck-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .deck-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .deck-btn.primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    min-width: 0;
+  }
+  .filter-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .word-list { display: flex; flex-direction: column; gap: 8px; }
+  .word-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+  }
+  .word-row-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .word-row-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .word-row-kanji { font-size: 17px; font-weight: 700; }
+  .word-row-kana { font-size: 13px; color: var(--accent); }
+  .word-row-meaning { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .word-row-metrics {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink-3);
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    flex-wrap: wrap;
+  }
+  .history-panel {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+  }
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    color: var(--ink-2);
+  }
+  .history-item + .history-item { border-top: 1px solid var(--surface-2); }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .photo-tip {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-bottom: 4px;
+  }
+  .field input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14.5px;
+    padding: 9px 11px;
+    border-radius: 10px;
+  }
+  .submit-btn {
+    border: 0;
+    background: var(--accent);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .prompt-cta {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px;
+    border-radius: 11px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .empty-done {
+    text-align: center;
+    padding: 24px 16px;
+    justify-content: center;
+  }
+  .empty-done h3 { margin: 0 0 6px; font-size: 17px; }
+  .empty-done p { margin: 0 0 14px; color: var(--ink-2); font-size: 13.5px; }
+  .next-btn {
+    width: 100%;
+    border: 0;
+    background: var(--ink);
+    color: var(--bg);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app" id="app-root">
+  <header>
+    <div class="brand-title">은미님의 단어장 <span class="badge-n3">N3</span></div>
+    <div class="header-stats">
+      <span>복습 <strong id="stat-due">0</strong></span>
+      <span>평균 <strong id="stat-avg-sec">-</strong></span>
+      <span>암기 <strong id="stat-mastered">0/0</strong></span>
+    </div>
+  </header>
+
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-tab="study">오늘 학습</button>
+    <button class="nav-tab" data-tab="decks">단어장(덱)</button>
+    <button class="nav-tab" data-tab="records">세부 기록</button>
+    <button class="nav-tab" data-tab="add">추가</button>
+  </div>
+
+  <!-- STUDY TAB -->
+  <section id="tab-study">
+    <div class="mode-bar">
+      <div class="mode-left">
+        <select class="deck-select-mini" id="study-deck-select" aria-label="덱 선택"></select>
+        <div class="mode-pill-group">
+          <button class="mode-pill" data-mode="flash">카드</button>
+          <button class="mode-pill" data-mode="quiz">퀴즈</button>
+        </div>
+      </div>
+      <div class="timer-pill" id="live-timer">
+        <span class="timer-dot"></span>
+        <span id="timer-text">0.0s</span>
+      </div>
+    </div>
+
+    <div id="study-stage"></div>
+  </section>
+
+  <!-- DECKS TAB -->
+  <section id="tab-decks" class="hidden">
+    <div class="deck-list" id="deck-list"></div>
+  </section>
+
+  <!-- RECORDS TAB -->
+  <section id="tab-records" class="hidden">
+    <div class="filter-row" id="record-deck-chips"></div>
+    <div class="filter-row">
+      <button class="filter-chip active" data-filter="all">전체</button>
+      <button class="filter-chip" data-filter="weak">고민 길거나 취약</button>
+      <button class="filter-chip" data-filter="learning">익히는 중</button>
+      <button class="filter-chip" data-filter="mastered">완전 암기</button>
+      <button class="filter-chip" data-filter="unseen">미학습</button>
+    </div>
+    <div class="word-list" id="records-list"></div>
+  </section>
+
+  <!-- ADD TAB -->
+  <section id="tab-add" class="hidden">
+    <div class="photo-tip">
+      책이나 노트 사진을 찍어서 채팅으로 보내주시면, 제가 단어를 읽어서 원하는 덱에 바로 넣어 드려요!
+    </div>
+    <div class="form-card">
+      <div class="field">
+        <label for="in-deck">덱(단어장 묶음) 이름</label>
+        <input id="in-deck" placeholder="예: N3 Day 1 (1~100)" value="직접 추가" />
+      </div>
+      <div class="field">
+        <label for="in-kanji">단어 (한자 또는 표기)</label>
+        <input id="in-kanji" placeholder="예: 経験" />
+      </div>
+      <div class="field">
+        <label for="in-kana">읽기 (히라가나)</label>
+        <input id="in-kana" placeholder="예: けいけん" />
+      </div>
+      <div class="field">
+        <label for="in-meaning">뜻 (한국어)</label>
+        <input id="in-meaning" placeholder="예: 경험" />
+      </div>
+      <div class="field">
+        <label for="in-ex-ja">예문 (선택)</label>
+        <input id="in-ex-ja" placeholder="예: いい経験になりました。" />
+      </div>
+      <div class="field">
+        <label for="in-ex-ko">예문 뜻 (선택)</label>
+        <input id="in-ex-ko" placeholder="예: 좋은 경험이 되었습니다." />
+      </div>
+      <button class="submit-btn" id="btn-add-word">단어장에 넣기</button>
+      <div id="add-msg" style="font-size:13px;color:var(--sage);min-height:18px;"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  try {
+    var seed = {"meta:prefs": "{\"mode\":\"flash\",\"deck\":\"16~17일차\"}", "word:d16_01": "{\"interval\":4,\"ease\":2.6,\"due\":1797766084285,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797420484285,\"mode\":\"flash\",\"sec\":12.9,\"rating\":3,\"correct\":null}]}", "word:d16_02": "{\"interval\":4,\"ease\":2.6,\"due\":1797768724146,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423124146,\"mode\":\"flash\",\"sec\":8.2,\"rating\":3,\"correct\":null}]}", "word:d16_03": "{\"interval\":4,\"ease\":2.6,\"due\":1797768728201,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423128201,\"mode\":\"flash\",\"sec\":4.1,\"rating\":3,\"correct\":null}]}", "word:d16_04": "{\"interval\":4,\"ease\":2.6,\"due\":1797768730116,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423130116,\"mode\":\"flash\",\"sec\":1.9,\"rating\":3,\"correct\":null}]}", "word:d16_05": "{\"interval\":4,\"ease\":2.6,\"due\":1797768732067,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423132067,\"mode\":\"flash\",\"sec\":1.9,\"rating\":3,\"correct\":null}]}", "word:d16_06": "{\"interval\":4,\"ease\":2.6,\"due\":1797768736711,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423136711,\"mode\":\"flash\",\"sec\":3.3,\"rating\":3,\"correct\":null}]}", "word:d16_07": "{\"interval\":1,\"ease\":2.5,\"due\":1797509542816,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423142816,\"mode\":\"flash\",\"sec\":6.1,\"rating\":2,\"correct\":null}]}", "word:d16_08": "{\"interval\":4,\"ease\":2.6,\"due\":1797768744368,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423144368,\"mode\":\"flash\",\"sec\":1.6,\"rating\":3,\"correct\":null}]}", "word:d16_09": "{\"interval\":1,\"ease\":2.5,\"due\":1797509548777,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423148777,\"mode\":\"flash\",\"sec\":4.4,\"rating\":2,\"correct\":null}]}", "word:d16_10": "{\"interval\":4,\"ease\":2.6,\"due\":1797768751047,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423151047,\"mode\":\"flash\",\"sec\":2.3,\"rating\":3,\"correct\":null}]}", "word:d16_11": "{\"interval\":4,\"ease\":2.6,\"due\":1797768752753,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423152753,\"mode\":\"flash\",\"sec\":1.7,\"rating\":3,\"correct\":null}]}", "word:d16_12": "{\"interval\":4,\"ease\":2.6,\"due\":1797768754268,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423154268,\"mode\":\"flash\",\"sec\":1.5,\"rating\":3,\"correct\":null}]}", "word:d16_13": "{\"interval\":1,\"ease\":2.5,\"due\":1797509557687,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423157687,\"mode\":\"flash\",\"sec\":3.4,\"rating\":2,\"correct\":null}]}", "word:d16_14": "{\"interval\":4,\"ease\":2.6,\"due\":1797768759376,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423159376,\"mode\":\"flash\",\"sec\":1.7,\"rating\":3,\"correct\":null}]}", "word:d16_15": "{\"interval\":1,\"ease\":2.5,\"due\":1797509562397,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423162397,\"mode\":\"flash\",\"sec\":3,\"rating\":2,\"correct\":null}]}", "word:d16_16": "{\"interval\":1,\"ease\":2.5,\"due\":1797509566068,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423166068,\"mode\":\"flash\",\"sec\":2.4,\"rating\":2,\"correct\":null}]}", "word:d16_17": "{\"interval\":4,\"ease\":2.6,\"due\":1797768769676,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423169676,\"mode\":\"flash\",\"sec\":2.2,\"rating\":3,\"correct\":null}]}", "word:d16_18": "{\"interval\":1,\"ease\":2.5,\"due\":1797509573348,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423173348,\"mode\":\"flash\",\"sec\":2.7,\"rating\":2,\"correct\":null}]}", "word:d16_19": "{\"interval\":4,\"ease\":2.6,\"due\":1797768776284,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423176284,\"mode\":\"flash\",\"sec\":2.9,\"rating\":3,\"correct\":null}]}", "word:d16_20": "{\"interval\":4,\"ease\":2.6,\"due\":1797768777602,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423177602,\"mode\":\"flash\",\"sec\":1.3,\"rating\":3,\"correct\":null}]}", "word:d16_21": "{\"interval\":4,\"ease\":2.6,\"due\":1797768781192,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423181192,\"mode\":\"flash\",\"sec\":2.9,\"rating\":3,\"correct\":null}]}", "word:d16_22": "{\"interval\":4,\"ease\":2.6,\"due\":1797768783964,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423183964,\"mode\":\"flash\",\"sec\":1.8,\"rating\":3,\"correct\":null}]}", "word:d16_23": "{\"interval\":4,\"ease\":2.6,\"due\":1797768787237,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423187237,\"mode\":\"flash\",\"sec\":1.9,\"rating\":3,\"correct\":null}]}", "word:d16_24": "{\"interval\":4,\"ease\":2.6,\"due\":1797768788402,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423188402,\"mode\":\"flash\",\"sec\":1.2,\"rating\":3,\"correct\":null}]}", "word:d16_25": "{\"interval\":0.5,\"ease\":2.2,\"due\":1797466471807,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797423197884,\"mode\":\"flash\",\"sec\":2.3,\"rating\":0,\"correct\":null},{\"ts\":1797423271807,\"mode\":\"flash\",\"sec\":13.2,\"rating\":1,\"correct\":null}]}", "word:d16_26": "{\"interval\":4,\"ease\":2.6,\"due\":1797768802544,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423202544,\"mode\":\"flash\",\"sec\":4.7,\"rating\":3,\"correct\":null}]}", "word:d16_27": "{\"interval\":4,\"ease\":2.6,\"due\":1797768804464,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423204464,\"mode\":\"flash\",\"sec\":1.9,\"rating\":3,\"correct\":null}]}", "word:d16_28": "{\"interval\":4,\"ease\":2.6,\"due\":1797768813360,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423213360,\"mode\":\"flash\",\"sec\":8.9,\"rating\":3,\"correct\":null}]}", "word:d16_29": "{\"interval\":4,\"ease\":2.6,\"due\":1797768815812,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423215812,\"mode\":\"flash\",\"sec\":1.7,\"rating\":3,\"correct\":null}]}", "word:d16_30": "{\"interval\":4,\"ease\":2.6,\"due\":1797768817100,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423217100,\"mode\":\"flash\",\"sec\":1.3,\"rating\":3,\"correct\":null}]}", "word:d16_31": "{\"interval\":4,\"ease\":2.6,\"due\":1797768818364,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423218364,\"mode\":\"flash\",\"sec\":1.3,\"rating\":3,\"correct\":null}]}", "word:d16_32": "{\"interval\":4,\"ease\":2.6,\"due\":1797768819350,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423219350,\"mode\":\"flash\",\"sec\":1,\"rating\":3,\"correct\":null}]}", "word:d16_33": "{\"interval\":4,\"ease\":2.6,\"due\":1797768820969,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423220969,\"mode\":\"flash\",\"sec\":1.6,\"rating\":3,\"correct\":null}]}", "word:d16_34": "{\"interval\":4,\"ease\":2.6,\"due\":1797768821937,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423221937,\"mode\":\"flash\",\"sec\":1,\"rating\":3,\"correct\":null}]}", "word:d16_35": "{\"interval\":1,\"ease\":2.5,\"due\":1797509624423,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423224423,\"mode\":\"flash\",\"sec\":2.5,\"rating\":2,\"correct\":null}]}", "word:d16_36": "{\"interval\":4,\"ease\":2.6,\"due\":1797768825460,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423225460,\"mode\":\"flash\",\"sec\":1,\"rating\":3,\"correct\":null}]}", "word:d16_37": "{\"interval\":4,\"ease\":2.6,\"due\":1797768826960,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423226960,\"mode\":\"flash\",\"sec\":1.5,\"rating\":3,\"correct\":null}]}", "word:d16_38": "{\"interval\":4,\"ease\":2.6,\"due\":1797768831552,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423231552,\"mode\":\"flash\",\"sec\":3.6,\"rating\":3,\"correct\":null}]}", "word:d16_39": "{\"interval\":4,\"ease\":2.6,\"due\":1797768833551,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423233551,\"mode\":\"flash\",\"sec\":2,\"rating\":3,\"correct\":null}]}", "word:d17_01": "{\"interval\":4,\"ease\":2.6,\"due\":1797768834705,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423234705,\"mode\":\"flash\",\"sec\":1.2,\"rating\":3,\"correct\":null}]}", "word:d17_02": "{\"interval\":4,\"ease\":2.6,\"due\":1797768836673,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423236673,\"mode\":\"flash\",\"sec\":2,\"rating\":3,\"correct\":null}]}", "word:d17_03": "{\"interval\":4,\"ease\":2.6,\"due\":1797768837843,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423237843,\"mode\":\"flash\",\"sec\":1.2,\"rating\":3,\"correct\":null}]}", "word:d17_04": "{\"interval\":1,\"ease\":2.5,\"due\":1797509641654,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423241654,\"mode\":\"flash\",\"sec\":3.8,\"rating\":2,\"correct\":null}]}", "word:d17_05": "{\"interval\":4,\"ease\":2.6,\"due\":1797768844019,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423244019,\"mode\":\"flash\",\"sec\":2.4,\"rating\":3,\"correct\":null}]}", "word:d17_06": "{\"interval\":4,\"ease\":2.6,\"due\":1797768845269,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423245269,\"mode\":\"flash\",\"sec\":1.2,\"rating\":3,\"correct\":null}]}", "word:d17_07": "{\"interval\":4,\"ease\":2.6,\"due\":1797768846256,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423246256,\"mode\":\"flash\",\"sec\":1,\"rating\":3,\"correct\":null}]}", "word:d17_08": "{\"interval\":1,\"ease\":2.5,\"due\":1797509648206,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423248206,\"mode\":\"flash\",\"sec\":1.9,\"rating\":2,\"correct\":null}]}", "word:d17_09": "{\"interval\":1,\"ease\":2.5,\"due\":1797509651729,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423251729,\"mode\":\"flash\",\"sec\":3.1,\"rating\":2,\"correct\":null}]}", "word:d17_10": "{\"interval\":4,\"ease\":2.6,\"due\":1797768856241,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423256241,\"mode\":\"flash\",\"sec\":4.5,\"rating\":3,\"correct\":null}]}", "word:d17_11": "{\"interval\":1,\"ease\":2.5,\"due\":1797509658571,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423258571,\"mode\":\"flash\",\"sec\":2.3,\"rating\":2,\"correct\":null}]}", "word:d17_12": "{\"interval\":1,\"ease\":2.5,\"due\":1797509676098,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423276098,\"mode\":\"flash\",\"sec\":3.4,\"rating\":2,\"correct\":null}]}", "word:d17_13": "{\"interval\":4,\"ease\":2.6,\"due\":1797768877532,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423277532,\"mode\":\"flash\",\"sec\":1.4,\"rating\":3,\"correct\":null}]}", "word:d17_14": "{\"interval\":1,\"ease\":2.5,\"due\":1797509680202,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423280202,\"mode\":\"flash\",\"sec\":2.7,\"rating\":2,\"correct\":null}]}", "word:d17_15": "{\"interval\":1,\"ease\":2.5,\"due\":1797509685894,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423285894,\"mode\":\"flash\",\"sec\":4.7,\"rating\":2,\"correct\":null}]}", "word:d17_16": "{\"interval\":4,\"ease\":2.6,\"due\":1797768894654,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423294654,\"mode\":\"flash\",\"sec\":4.8,\"rating\":3,\"correct\":null}]}", "word:d17_17": "{\"interval\":4,\"ease\":2.6,\"due\":1797768895839,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423295839,\"mode\":\"flash\",\"sec\":1.2,\"rating\":3,\"correct\":null}]}", "word:d17_18": "{\"interval\":1,\"ease\":2.5,\"due\":1797509700783,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423300783,\"mode\":\"flash\",\"sec\":2,\"rating\":2,\"correct\":null}]}", "word:d17_19": "{\"interval\":4,\"ease\":2.6,\"due\":1797768901797,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423301797,\"mode\":\"flash\",\"sec\":1,\"rating\":3,\"correct\":null}]}", "word:d17_20": "{\"interval\":1,\"ease\":2.5,\"due\":1797509706759,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423306759,\"mode\":\"flash\",\"sec\":4.2,\"rating\":2,\"correct\":null}]}", "word:d17_21": "{\"interval\":4,\"ease\":2.6,\"due\":1797768908776,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423308776,\"mode\":\"flash\",\"sec\":2,\"rating\":3,\"correct\":null}]}", "word:d17_22": "{\"interval\":1,\"ease\":2.5,\"due\":1797509717144,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423317144,\"mode\":\"flash\",\"sec\":7.4,\"rating\":2,\"correct\":null}]}", "word:d17_23": "{\"interval\":1,\"ease\":2.5,\"due\":1797509719874,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423319874,\"mode\":\"flash\",\"sec\":2.1,\"rating\":2,\"correct\":null}]}", "word:d17_24": "{\"interval\":4,\"ease\":2.6,\"due\":1797768921496,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423321496,\"mode\":\"flash\",\"sec\":1.6,\"rating\":3,\"correct\":null}]}", "word:d17_25": "{\"interval\":4,\"ease\":2.6,\"due\":1797768922663,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423322663,\"mode\":\"flash\",\"sec\":1.2,\"rating\":3,\"correct\":null}]}", "word:d17_26": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797429175850,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797423329021,\"mode\":\"flash\",\"sec\":2.2,\"rating\":0,\"correct\":null},{\"ts\":1797424185254,\"mode\":\"flash\",\"sec\":7.9,\"rating\":0,\"correct\":null},{\"ts\":1797425575850,\"mode\":\"flash\",\"sec\":2.3,\"rating\":1,\"correct\":null}]}", "word:d17_27": "{\"interval\":4,\"ease\":2.6,\"due\":1797768933413,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423333413,\"mode\":\"flash\",\"sec\":4.4,\"rating\":3,\"correct\":null}]}", "word:d17_28": "{\"interval\":4,\"ease\":2.6,\"due\":1797768936599,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423336599,\"mode\":\"flash\",\"sec\":1.8,\"rating\":3,\"correct\":null}]}", "word:d17_29": "{\"interval\":4,\"ease\":2.6,\"due\":1797768938403,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423338403,\"mode\":\"flash\",\"sec\":1.8,\"rating\":3,\"correct\":null}]}", "word:d17_30": "{\"interval\":4,\"ease\":2.6,\"due\":1797768942507,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423342507,\"mode\":\"flash\",\"sec\":3.3,\"rating\":3,\"correct\":null}]}", "word:d17_31": "{\"interval\":4,\"ease\":2.6,\"due\":1797768943861,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423343861,\"mode\":\"flash\",\"sec\":1.4,\"rating\":3,\"correct\":null}]}", "word:d17_32": "{\"interval\":4,\"ease\":2.6,\"due\":1797768945544,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423345544,\"mode\":\"flash\",\"sec\":1.7,\"rating\":3,\"correct\":null}]}", "word:d17_33": "{\"interval\":4,\"ease\":2.6,\"due\":1797768946969,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423346969,\"mode\":\"flash\",\"sec\":1.4,\"rating\":3,\"correct\":null}]}", "word:d17_34": "{\"interval\":4,\"ease\":2.6,\"due\":1797768949202,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423349202,\"mode\":\"flash\",\"sec\":2.2,\"rating\":3,\"correct\":null}]}", "word:d17_35": "{\"interval\":4,\"ease\":2.6,\"due\":1797768952490,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423352490,\"mode\":\"flash\",\"sec\":2.6,\"rating\":3,\"correct\":null}]}", "word:d17_36": "{\"interval\":4,\"ease\":2.6,\"due\":1797768955544,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423355544,\"mode\":\"flash\",\"sec\":2.3,\"rating\":3,\"correct\":null}]}", "word:d17_37": "{\"interval\":4,\"ease\":2.6,\"due\":1797768958583,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423358583,\"mode\":\"flash\",\"sec\":2,\"rating\":3,\"correct\":null}]}", "word:d17_38": "{\"interval\":1,\"ease\":2.5,\"due\":1797509767040,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423367040,\"mode\":\"flash\",\"sec\":6.9,\"rating\":2,\"correct\":null}]}", "word:d17_39": "{\"interval\":1,\"ease\":2.5,\"due\":1797509771914,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423371914,\"mode\":\"flash\",\"sec\":4.9,\"rating\":2,\"correct\":null}]}", "word:d18_01": "{\"interval\":1,\"ease\":2.5,\"due\":1797510177174,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423777174,\"mode\":\"flash\",\"sec\":7.4,\"rating\":2,\"correct\":null}]}", "word:d18_02": "{\"interval\":1,\"ease\":2.5,\"due\":1797510181037,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423781037,\"mode\":\"flash\",\"sec\":3.9,\"rating\":2,\"correct\":null}]}", "word:d18_03": "{\"interval\":1,\"ease\":2.5,\"due\":1797510187636,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423787636,\"mode\":\"flash\",\"sec\":6.6,\"rating\":2,\"correct\":null}]}", "word:d18_04": "{\"interval\":4,\"ease\":2.6,\"due\":1797769404764,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423804764,\"mode\":\"flash\",\"sec\":17.1,\"rating\":3,\"correct\":null}]}", "word:d18_05": "{\"interval\":1,\"ease\":2.5,\"due\":1797510207312,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423807312,\"mode\":\"flash\",\"sec\":2.5,\"rating\":2,\"correct\":null}]}", "word:d18_06": "{\"interval\":4,\"ease\":2.6,\"due\":1797769409178,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423809178,\"mode\":\"flash\",\"sec\":1.9,\"rating\":3,\"correct\":null}]}", "word:d18_07": "{\"interval\":1,\"ease\":2.5,\"due\":1797510211559,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423811559,\"mode\":\"flash\",\"sec\":2.4,\"rating\":2,\"correct\":null}]}", "word:d18_08": "{\"interval\":4,\"ease\":2.6,\"due\":1797769413247,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423813247,\"mode\":\"flash\",\"sec\":1.7,\"rating\":3,\"correct\":null}]}", "word:d18_09": "{\"interval\":4,\"ease\":2.6,\"due\":1797769414826,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423814826,\"mode\":\"flash\",\"sec\":1.6,\"rating\":3,\"correct\":null}]}", "word:d18_10": "{\"interval\":4,\"ease\":2.6,\"due\":1797769416164,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423816164,\"mode\":\"flash\",\"sec\":1.3,\"rating\":3,\"correct\":null}]}", "word:d18_11": "{\"interval\":4,\"ease\":2.6,\"due\":1797769418009,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423818009,\"mode\":\"flash\",\"sec\":1.8,\"rating\":3,\"correct\":null}]}", "word:d18_12": "{\"interval\":4,\"ease\":2.6,\"due\":1797769419526,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423819526,\"mode\":\"flash\",\"sec\":1.5,\"rating\":3,\"correct\":null}]}", "word:d18_13": "{\"interval\":4,\"ease\":2.6,\"due\":1797769422323,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423822323,\"mode\":\"flash\",\"sec\":2.8,\"rating\":3,\"correct\":null}]}", "word:d18_14": "{\"interval\":4,\"ease\":2.6,\"due\":1797769423793,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423823793,\"mode\":\"flash\",\"sec\":1.5,\"rating\":3,\"correct\":null}]}", "word:d18_15": "{\"interval\":4,\"ease\":2.6,\"due\":1797769424943,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423824943,\"mode\":\"flash\",\"sec\":1.1,\"rating\":3,\"correct\":null}]}", "word:d18_16": "{\"interval\":4,\"ease\":2.6,\"due\":1797769426375,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423826375,\"mode\":\"flash\",\"sec\":1.4,\"rating\":3,\"correct\":null}]}", "word:d18_17": "{\"interval\":4,\"ease\":2.6,\"due\":1797769428191,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423828191,\"mode\":\"flash\",\"sec\":1.8,\"rating\":3,\"correct\":null}]}", "word:d18_18": "{\"interval\":1,\"ease\":2.5,\"due\":1797510230655,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423830655,\"mode\":\"flash\",\"sec\":2.5,\"rating\":2,\"correct\":null}]}", "word:d18_19": "{\"interval\":4,\"ease\":2.6,\"due\":1797769437208,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423837208,\"mode\":\"flash\",\"sec\":6.6,\"rating\":3,\"correct\":null}]}", "word:d18_20": "{\"interval\":4,\"ease\":2.6,\"due\":1797769439869,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423839869,\"mode\":\"flash\",\"sec\":2.7,\"rating\":3,\"correct\":null}]}", "word:d18_21": "{\"interval\":4,\"ease\":2.6,\"due\":1797769441354,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423841354,\"mode\":\"flash\",\"sec\":1.5,\"rating\":3,\"correct\":null}]}", "word:d18_22": "{\"interval\":4,\"ease\":2.6,\"due\":1797769442735,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423842735,\"mode\":\"flash\",\"sec\":1.4,\"rating\":3,\"correct\":null}]}", "word:d18_23": "{\"interval\":1,\"ease\":2.5,\"due\":1797510246520,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423846520,\"mode\":\"flash\",\"sec\":2.4,\"rating\":2,\"correct\":null}]}", "word:d18_24": "{\"interval\":4,\"ease\":2.6,\"due\":1797769448185,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423848185,\"mode\":\"flash\",\"sec\":1.7,\"rating\":3,\"correct\":null}]}", "word:d18_25": "{\"interval\":4,\"ease\":2.6,\"due\":1797769453451,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423853451,\"mode\":\"flash\",\"sec\":5.3,\"rating\":3,\"correct\":null}]}", "word:d18_26": "{\"interval\":4,\"ease\":2.6,\"due\":1797769454998,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423854998,\"mode\":\"flash\",\"sec\":1.5,\"rating\":3,\"correct\":null}]}", "word:d18_27": "{\"interval\":4,\"ease\":2.6,\"due\":1797769463446,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423863446,\"mode\":\"flash\",\"sec\":8.4,\"rating\":3,\"correct\":null}]}", "word:d18_28": "{\"interval\":4,\"ease\":2.6,\"due\":1797769478366,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423878366,\"mode\":\"flash\",\"sec\":14.9,\"rating\":3,\"correct\":null}]}", "word:d18_29": "{\"interval\":1,\"ease\":2.5,\"due\":1797510282345,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423882345,\"mode\":\"flash\",\"sec\":4,\"rating\":2,\"correct\":null}]}", "word:d18_30": "{\"interval\":4,\"ease\":2.6,\"due\":1797769483243,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423883243,\"mode\":\"flash\",\"sec\":0.9,\"rating\":3,\"correct\":null}]}", "word:d18_31": "{\"interval\":4,\"ease\":2.6,\"due\":1797769485075,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423885075,\"mode\":\"flash\",\"sec\":1.8,\"rating\":3,\"correct\":null}]}", "word:d18_32": "{\"interval\":1,\"ease\":2.5,\"due\":1797510288807,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797423888807,\"mode\":\"flash\",\"sec\":2.3,\"rating\":2,\"correct\":null}]}", "word:d18_33": "{\"interval\":4,\"ease\":2.6,\"due\":1797769490392,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423890392,\"mode\":\"flash\",\"sec\":1.6,\"rating\":3,\"correct\":null}]}", "word:d18_34": "{\"interval\":4,\"ease\":2.6,\"due\":1797769491807,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423891807,\"mode\":\"flash\",\"sec\":1.4,\"rating\":3,\"correct\":null}]}", "word:d18_35": "{\"interval\":4,\"ease\":2.6,\"due\":1797769493545,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423893545,\"mode\":\"flash\",\"sec\":1.7,\"rating\":3,\"correct\":null}]}", "word:d18_36": "{\"interval\":4,\"ease\":2.6,\"due\":1797769494708,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423894708,\"mode\":\"flash\",\"sec\":1.2,\"rating\":3,\"correct\":null}]}", "word:d18_37": "{\"interval\":4,\"ease\":2.6,\"due\":1797769495791,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423895791,\"mode\":\"flash\",\"sec\":1.1,\"rating\":3,\"correct\":null}]}", "word:d18_38": "{\"interval\":4,\"ease\":2.6,\"due\":1797769496957,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423896957,\"mode\":\"flash\",\"sec\":1.2,\"rating\":3,\"correct\":null}]}", "word:d18_39": "{\"interval\":4,\"ease\":2.6,\"due\":1797769498741,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797423898741,\"mode\":\"flash\",\"sec\":1.8,\"rating\":3,\"correct\":null}]}", "word:d19_01": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428357100,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797424161519,\"mode\":\"flash\",\"sec\":7.8,\"rating\":0,\"correct\":null},{\"ts\":1797424675385,\"mode\":\"flash\",\"sec\":10.6,\"rating\":0,\"correct\":null},{\"ts\":1797424757100,\"mode\":\"flash\",\"sec\":7.4,\"rating\":1,\"correct\":null}]}", "word:d19_02": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428444017,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797424682465,\"mode\":\"flash\",\"sec\":6.4,\"rating\":0,\"correct\":null},{\"ts\":1797424768696,\"mode\":\"flash\",\"sec\":6.8,\"rating\":0,\"correct\":null},{\"ts\":1797424844017,\"mode\":\"flash\",\"sec\":4.3,\"rating\":1,\"correct\":null}]}", "word:d19_03": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797428374174,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797424688332,\"mode\":\"flash\",\"sec\":1.8,\"rating\":0,\"correct\":null},{\"ts\":1797424774174,\"mode\":\"flash\",\"sec\":5.5,\"rating\":1,\"correct\":null}]}", "word:d19_04": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453208859,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797424696859,\"mode\":\"flash\",\"sec\":2.4,\"rating\":2,\"correct\":null}]}", "word:d19_05": "{\"interval\":2,\"ease\":2.6,\"due\":1797597498774,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797424698774,\"mode\":\"flash\",\"sec\":1.9,\"rating\":3,\"correct\":null}]}", "word:d19_06": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428457056,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797424702394,\"mode\":\"flash\",\"sec\":1.3,\"rating\":0,\"correct\":null},{\"ts\":1797424777708,\"mode\":\"flash\",\"sec\":1.1,\"rating\":0,\"correct\":null},{\"ts\":1797424857056,\"mode\":\"flash\",\"sec\":2.5,\"rating\":1,\"correct\":null}]}", "word:d19_07": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428460041,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797424712425,\"mode\":\"flash\",\"sec\":2.3,\"rating\":0,\"correct\":null},{\"ts\":1797424785639,\"mode\":\"flash\",\"sec\":7.9,\"rating\":0,\"correct\":null},{\"ts\":1797424860041,\"mode\":\"flash\",\"sec\":2.1,\"rating\":1,\"correct\":null}]}", "word:d19_08": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428464770,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797424716624,\"mode\":\"flash\",\"sec\":2.4,\"rating\":0,\"correct\":null},{\"ts\":1797424793958,\"mode\":\"flash\",\"sec\":4.3,\"rating\":0,\"correct\":null},{\"ts\":1797424864770,\"mode\":\"flash\",\"sec\":3.2,\"rating\":1,\"correct\":null}]}", "word:d19_09": "{\"interval\":0.041666666666666664,\"ease\":2.4,\"due\":1797428329021,\"reps\":1,\"lapses\":0,\"mastery\":1,\"history\":[{\"ts\":1797424729021,\"mode\":\"flash\",\"sec\":7.9,\"rating\":1,\"correct\":null}]}", "word:d19_10": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797428479938,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797424747499,\"mode\":\"flash\",\"sec\":2.9,\"rating\":0,\"correct\":null},{\"ts\":1797424879938,\"mode\":\"flash\",\"sec\":8.8,\"rating\":1,\"correct\":null}]}", "word:d19_11": "{\"interval\":0.041666666666666664,\"ease\":1.8,\"due\":1797428650752,\"reps\":4,\"lapses\":3,\"mastery\":1,\"history\":[{\"ts\":1797424830329,\"mode\":\"flash\",\"sec\":2,\"rating\":0,\"correct\":null},{\"ts\":1797424898230,\"mode\":\"flash\",\"sec\":6.1,\"rating\":0,\"correct\":null},{\"ts\":1797424974604,\"mode\":\"flash\",\"sec\":6.4,\"rating\":0,\"correct\":null},{\"ts\":1797425050752,\"mode\":\"flash\",\"sec\":2.5,\"rating\":1,\"correct\":null}]}", "word:d19_12": "{\"interval\":2,\"ease\":2.6,\"due\":1797597683333,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797424883333,\"mode\":\"flash\",\"sec\":2,\"rating\":3,\"correct\":null}]}", "word:d19_13": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453403013,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797424891013,\"mode\":\"flash\",\"sec\":3,\"rating\":2,\"correct\":null}]}", "word:d19_14": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453416811,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797424904811,\"mode\":\"flash\",\"sec\":2,\"rating\":2,\"correct\":null}]}", "word:d19_15": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453421525,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797424909525,\"mode\":\"flash\",\"sec\":3,\"rating\":2,\"correct\":null}]}", "word:d19_16": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797428582450,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797424918160,\"mode\":\"flash\",\"sec\":2.2,\"rating\":0,\"correct\":null},{\"ts\":1797424982450,\"mode\":\"flash\",\"sec\":3,\"rating\":1,\"correct\":null}]}", "word:d19_17": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797428599759,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797424928676,\"mode\":\"flash\",\"sec\":2.2,\"rating\":0,\"correct\":null},{\"ts\":1797424999759,\"mode\":\"flash\",\"sec\":5.2,\"rating\":1,\"correct\":null}]}", "word:d19_18": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453443894,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797424931894,\"mode\":\"flash\",\"sec\":3.2,\"rating\":2,\"correct\":null}]}", "word:d19_19": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453448589,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797424936589,\"mode\":\"flash\",\"sec\":3.2,\"rating\":2,\"correct\":null}]}", "word:d19_20": "{\"interval\":0.041666666666666664,\"ease\":2.4,\"due\":1797428545909,\"reps\":1,\"lapses\":0,\"mastery\":1,\"history\":[{\"ts\":1797424945909,\"mode\":\"flash\",\"sec\":3.8,\"rating\":1,\"correct\":null}]}", "word:d19_21": "{\"interval\":0.041666666666666664,\"ease\":2.4,\"due\":1797428551227,\"reps\":1,\"lapses\":0,\"mastery\":1,\"history\":[{\"ts\":1797424951227,\"mode\":\"flash\",\"sec\":2.4,\"rating\":1,\"correct\":null}]}", "word:d19_22": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797428655614,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797424965154,\"mode\":\"flash\",\"sec\":3,\"rating\":0,\"correct\":null},{\"ts\":1797425055614,\"mode\":\"flash\",\"sec\":2.7,\"rating\":1,\"correct\":null}]}", "word:d19_23": "{\"interval\":2,\"ease\":2.6,\"due\":1797597779418,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797424979418,\"mode\":\"flash\",\"sec\":2.3,\"rating\":3,\"correct\":null}]}", "word:d19_24": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453506030,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797424994030,\"mode\":\"flash\",\"sec\":3.6,\"rating\":2,\"correct\":null}]}", "word:d19_25": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428790903,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797425046466,\"mode\":\"flash\",\"sec\":3.7,\"rating\":0,\"correct\":null},{\"ts\":1797425118888,\"mode\":\"flash\",\"sec\":6,\"rating\":0,\"correct\":null},{\"ts\":1797425190903,\"mode\":\"flash\",\"sec\":4.9,\"rating\":1,\"correct\":null}]}", "word:d19_26": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428833754,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797425077093,\"mode\":\"flash\",\"sec\":1.8,\"rating\":0,\"correct\":null},{\"ts\":1797425168328,\"mode\":\"flash\",\"sec\":2.8,\"rating\":0,\"correct\":null},{\"ts\":1797425233754,\"mode\":\"flash\",\"sec\":2.1,\"rating\":1,\"correct\":null}]}", "word:d19_27": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453593678,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797425081678,\"mode\":\"flash\",\"sec\":2,\"rating\":2,\"correct\":null}]}", "word:d19_28": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428872907,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797425091943,\"mode\":\"flash\",\"sec\":2.7,\"rating\":0,\"correct\":null},{\"ts\":1797425174423,\"mode\":\"flash\",\"sec\":3.4,\"rating\":0,\"correct\":null},{\"ts\":1797425272907,\"mode\":\"flash\",\"sec\":15.5,\"rating\":1,\"correct\":null}]}", "word:d19_29": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797428874924,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797425100058,\"mode\":\"flash\",\"sec\":1.7,\"rating\":0,\"correct\":null},{\"ts\":1797425184185,\"mode\":\"flash\",\"sec\":3.7,\"rating\":0,\"correct\":null},{\"ts\":1797425274924,\"mode\":\"flash\",\"sec\":2,\"rating\":1,\"correct\":null}]}", "word:d19_30": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797428793632,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797425111123,\"mode\":\"flash\",\"sec\":4.2,\"rating\":0,\"correct\":null},{\"ts\":1797425193632,\"mode\":\"flash\",\"sec\":2.7,\"rating\":1,\"correct\":null}]}", "word:d19_31": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453636002,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797425124002,\"mode\":\"flash\",\"sec\":2.7,\"rating\":2,\"correct\":null}]}", "word:d19_32": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797428796633,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797425129617,\"mode\":\"flash\",\"sec\":3.1,\"rating\":0,\"correct\":null},{\"ts\":1797425196633,\"mode\":\"flash\",\"sec\":2.4,\"rating\":1,\"correct\":null}]}", "word:d19_33": "{\"interval\":2,\"ease\":2.6,\"due\":1797597935666,\"reps\":1,\"lapses\":0,\"mastery\":3,\"history\":[{\"ts\":1797425135666,\"mode\":\"flash\",\"sec\":3.9,\"rating\":3,\"correct\":null}]}", "word:d19_34": "{\"interval\":0.041666666666666664,\"ease\":2.4,\"due\":1797428758683,\"reps\":1,\"lapses\":0,\"mastery\":1,\"history\":[{\"ts\":1797425158683,\"mode\":\"flash\",\"sec\":19.5,\"rating\":1,\"correct\":null}]}", "word:d19_35": "{\"interval\":0.041666666666666664,\"ease\":2,\"due\":1797429188600,\"reps\":3,\"lapses\":2,\"mastery\":1,\"history\":[{\"ts\":1797425208659,\"mode\":\"flash\",\"sec\":4.9,\"rating\":0,\"correct\":null},{\"ts\":1797425280836,\"mode\":\"flash\",\"sec\":3.2,\"rating\":0,\"correct\":null},{\"ts\":1797425588600,\"mode\":\"flash\",\"sec\":4.1,\"rating\":1,\"correct\":null}]}", "word:d19_36": "{\"interval\":0.33,\"ease\":2.5,\"due\":1797453726472,\"reps\":1,\"lapses\":0,\"mastery\":2,\"history\":[{\"ts\":1797425214472,\"mode\":\"flash\",\"sec\":4.4,\"rating\":2,\"correct\":null}]}", "word:d19_37": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797428904664,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797425230421,\"mode\":\"flash\",\"sec\":4.6,\"rating\":0,\"correct\":null},{\"ts\":1797425304664,\"mode\":\"flash\",\"sec\":3,\"rating\":1,\"correct\":null}]}", "word:d19_38": "{\"interval\":0.33,\"ease\":2.3,\"due\":1797454104798,\"reps\":2,\"lapses\":1,\"mastery\":2,\"history\":[{\"ts\":1797425257395,\"mode\":\"flash\",\"sec\":2.6,\"rating\":0,\"correct\":null},{\"ts\":1797425592798,\"mode\":\"flash\",\"sec\":2.5,\"rating\":2,\"correct\":null}]}", "word:d19_39": "{\"interval\":0.041666666666666664,\"ease\":2.2,\"due\":1797429213616,\"reps\":2,\"lapses\":1,\"mastery\":1,\"history\":[{\"ts\":1797425300362,\"mode\":\"flash\",\"sec\":18.3,\"rating\":0,\"correct\":null},{\"ts\":1797425613616,\"mode\":\"flash\",\"sec\":14.9,\"rating\":1,\"correct\":null}]}"};
+    Object.keys(seed).forEach(function(k) {
+      if (localStorage.getItem(k) === null) {
+        localStorage.setItem(k, typeof seed[k] === "string" ? seed[k] : JSON.stringify(seed[k]));
+      }
+    });
+  } catch (e) {}
+})();
+</script>
+<script>
+const KANJI_DICT = {
+  "本": {
+    "mean": "근본 본",
+    "on": "ほん",
+    "kun": "もと",
+    "rad": "木(나무 목)",
+    "mem": "나무(木) 아래 뿌리 부분에 선을 그어 근본을 표시"
+  },
+  "日": {
+    "mean": "날 일",
+    "on": "にち, じつ",
+    "kun": "ひ, か",
+    "rad": "日(날 일)",
+    "mem": "둥근 태양(☉) 모양을 네모나게 본뜬 글자"
+  },
+  "明": {
+    "mean": "밝을 명",
+    "on": "めい, みょう",
+    "kun": "あかり, あかるい, あける",
+    "rad": "日(날 일)",
+    "mem": "해(日)와 달(月)이 나란히 떠 있어 환하게 밝은 모습"
+  },
+  "前": {
+    "mean": "앞 전",
+    "on": "ぜん",
+    "kun": "まえ",
+    "rad": "刂(칼 도)",
+    "mem": "앞으로 나아가며 칼(刂)로 가지를 베어 나가는 모습"
+  },
+  "当": {
+    "mean": "마땅할 당",
+    "on": "とう",
+    "kun": "あたる, あてる",
+    "rad": "彐(돼지머리 계)",
+    "mem": "밭(田)에 딱 맞게(尚) 자리 잡아 마땅한 상태"
+  },
+  "翌": {
+    "mean": "다음 날 익",
+    "on": "よく",
+    "kun": "-",
+    "rad": "羽(날개 우)",
+    "mem": "새가 날개(羽)를 펴고 내일 아침(立)으로 날아오르는 모습"
+  },
+  "後": {
+    "mean": "뒤 후",
+    "on": "ご, こう",
+    "kun": "うしろ, あと",
+    "rad": "彳(조금 걸을 척)",
+    "mem": "실(幺)을 끌며 천천히 뒤(夂)에서 걸어오는 모습"
+  },
+  "半": {
+    "mean": "반 반",
+    "on": "はん",
+    "kun": "なかば",
+    "rad": "十(열 십)",
+    "mem": "소(牛)를 칼로 반(八)으로 딱 가른 모습"
+  },
+  "平": {
+    "mean": "평평할 평",
+    "on": "へい, びょう",
+    "kun": "たいら, ひら",
+    "rad": "干(방패 간)",
+    "mem": "물결이 잔잔해져 양쪽이 고르게 평평한 모습"
+  },
+  "中": {
+    "mean": "가운데 중",
+    "on": "ちゅう",
+    "kun": "なか",
+    "rad": "丨(뚫을 곤)",
+    "mem": "네모(口) 한가운데를 세로(丨)로 관통한 모습"
+  },
+  "旬": {
+    "mean": "열흘 순",
+    "on": "じゅん",
+    "kun": "-",
+    "rad": "日(날 일)",
+    "mem": "열흘(勹) 주기로 해(日)가 도는 기간(상순·중순·하순)"
+  },
+  "月": {
+    "mean": "달 월",
+    "on": "げつ, がつ",
+    "kun": "つき",
+    "rad": "月(달 월)",
+    "mem": "밤하늘에 뜬 초승달 모양을 본뜬 글자"
+  },
+  "年": {
+    "mean": "해 년",
+    "on": "ねん",
+    "kun": "とし",
+    "rad": "干(방패 간)",
+    "mem": "곡식 이삭을 메고 수확을 마친 한 해의 모습"
+  },
+  "次": {
+    "mean": "다음 차",
+    "on": "じ, し",
+    "kun": "つぎ, つぐ",
+    "rad": "欠(하품 흠)",
+    "mem": "앞서 간 사람 뒤에서 숨(欠)을 고르며 다음 순서를 기다림"
+  },
+  "以": {
+    "mean": "써 이",
+    "on": "い",
+    "kun": "-",
+    "rad": "人(사람 인)",
+    "mem": "사람(人)이 도구(㠯)를 손에 쥐고 무언가를 써먹는 모습"
+  },
+  "降": {
+    "mean": "내릴 강",
+    "on": "こう",
+    "kun": "おりる, ふる",
+    "rad": "阝(언덕 부)",
+    "mem": "언덕(阝)에서 두 발이 아래로 내려오는(夅) 모습"
+  },
+  "直": {
+    "mean": "곧을 직",
+    "on": "ちょく, じき",
+    "kun": "ただちに, なおす",
+    "rad": "目(눈 목)",
+    "mem": "눈(目)으로 똑바로(十) 곧게 바라보는 모습"
+  },
+  "期": {
+    "mean": "기약할 기",
+    "on": "き, ご",
+    "kun": "-",
+    "rad": "月(달 월)",
+    "mem": "달(月)이 차고 기우는(其) 주기를 기약하는 시간"
+  },
+  "早": {
+    "mean": "이를 조",
+    "on": "そう, さっ",
+    "kun": "はやい",
+    "rad": "日(날 일)",
+    "mem": "열(十) 시 전에 뜬 아침 해(日)처럼 이른 시간"
+  },
+  "速": {
+    "mean": "빠를 속",
+    "on": "そく",
+    "kun": "はやい, すみやか",
+    "rad": "辶(쉬엄쉬엄 갈 착)",
+    "mem": "짐을 묶고(束) 길(辶)을 빠르게 재촉해 가는 모습"
+  },
+  "少": {
+    "mean": "적을 소",
+    "on": "しょう",
+    "kun": "すくない, すこし",
+    "rad": "小(작을 소)",
+    "mem": "작은(小) 것에서 한 점 더 떼어 내니 더 적은 모습"
+  },
+  "頃": {
+    "mean": "잠깐 경",
+    "on": "けい",
+    "kun": "ころ, ごろ",
+    "rad": "頁(머리 혈)",
+    "mem": "고개(頁)를 잠깐 비스듬히(匕) 기울인 짧은 시간"
+  },
+  "朝": {
+    "mean": "아침 조",
+    "on": "ちょう",
+    "kun": "あさ",
+    "rad": "月(달 월)",
+    "mem": "달(月)이 지고 풀밭 위로 해가 떠오르는 아침"
+  },
+  "晩": {
+    "mean": "저녁 만",
+    "on": "ばん",
+    "kun": "-",
+    "rad": "日(날 일)",
+    "mem": "해(日)가 저물어 빛을 면하는(免) 저녁 시간"
+  },
+  "経": {
+    "mean": "지날 경",
+    "on": "けい, きょう",
+    "kun": "へる, たつ",
+    "rad": "糸(실 사)",
+    "mem": "실(糸)을 베틀에 세로로 꿰어 시간이 지나가는 모습"
+  },
+  "過": {
+    "mean": "지날 과",
+    "on": "か",
+    "kun": "すぎる, すごす",
+    "rad": "辶(쉬엄쉬엄 갈 착)",
+    "mem": "길(辶)을 지나 목표 지점을 훌쩍 넘어가는 모습"
+  },
+  "夜": {
+    "mean": "밤 야",
+    "on": "や",
+    "kun": "よ, よる",
+    "rad": "夕(저녁 석)",
+    "mem": "저녁(夕) 달빛 아래 사람이 누워 쉬는 밤"
+  },
+  "数": {
+    "mean": "셀 수",
+    "on": "すう, す",
+    "kun": "かず, かぞえる",
+    "rad": "攵(칠 복)",
+    "mem": "손으로(攵) 하나씩 세어 숫자를 매기는 모습"
+  },
+  "字": {
+    "mean": "글자 자",
+    "on": "じ",
+    "kun": "あざ",
+    "rad": "子(아들 자)",
+    "mem": "집(宀) 안에서 아이(子)를 기르듯 글자를 불려 나감"
+  },
+  "秒": {
+    "mean": "초 초",
+    "on": "びょう",
+    "kun": "-",
+    "rad": "禾(벼 화)",
+    "mem": "벼(禾) 까끄라기처럼 아주 작고(少) 짧은 시간 단위"
+  },
+  "複": {
+    "mean": "겹칠 복",
+    "on": "ふく",
+    "kun": "-",
+    "rad": "衤(옷 의)",
+    "mem": "옷(衤)을 여러 겹으로 다시(复) 겹쳐 입은 모습"
+  },
+  "約": {
+    "mean": "맺을 약",
+    "on": "やく",
+    "kun": "-",
+    "rad": "糸(실 사)",
+    "mem": "실(糸)로 끈을 국자(勺)처럼 묶어 약속을 맺음"
+  },
+  "倍": {
+    "mean": "곱 배",
+    "on": "ばい",
+    "kun": "-",
+    "rad": "亻(사람 인)",
+    "mem": "사람(亻)이 옆에 하나 더 서서(咅) 두 배가 된 모습"
+  },
+  "程": {
+    "mean": "한도 정",
+    "on": "てい",
+    "kun": "ほど",
+    "rad": "禾(벼 화)",
+    "mem": "벼(禾) 수확량을 기준(呈)에 맞춰 재는 정도"
+  },
+  "度": {
+    "mean": "법도 도",
+    "on": "ど, と",
+    "kun": "たび",
+    "rad": "广(집 엄)",
+    "mem": "집(广) 안에서 손(又)으로 길이를 재는 법도"
+  },
+  "余": {
+    "mean": "남을 여",
+    "on": "よ",
+    "kun": "あまる",
+    "rad": "人(사람 인)",
+    "mem": "지붕(人) 아래 넉넉히 남는 여유 공간"
+  },
+  "分": {
+    "mean": "나눌 분",
+    "on": "ぶん, ふん",
+    "kun": "わける, わかる",
+    "rad": "刀(칼 도)",
+    "mem": "칼(刀)로 물건을 양쪽(八)으로 딱 나누는 모습"
+  },
+  "娘": {
+    "mean": "딸 낭",
+    "on": "じょう",
+    "kun": "むすめ",
+    "rad": "女(계집 녀)",
+    "mem": "어질고(良) 고운 여자(女) 아이, 즉 딸"
+  },
+  "息": {
+    "mean": "숨 식",
+    "on": "そく",
+    "kun": "いき",
+    "rad": "心(마음 심)",
+    "mem": "코(自)와 마음(心)으로 드나드는 숨, 그리고 자식"
+  },
+  "子": {
+    "mean": "아들 자",
+    "on": "し, す",
+    "kun": "こ",
+    "rad": "子(아들 자)",
+    "mem": "팔을 벌리고 있는 어린아이의 모습"
+  },
+  "家": {
+    "mean": "집 가",
+    "on": "か, け",
+    "kun": "いえ, や",
+    "rad": "宀(집 면)",
+    "mem": "지붕(宀) 아래 돼지(豕)를 기르며 사는 집"
+  },
+  "内": {
+    "mean": "안 내",
+    "on": "ない, だい",
+    "kun": "うち",
+    "rad": "入(들 입)",
+    "mem": "울타리(冂) 안으로 사람(人)이 들어와 있는 안쪽"
+  },
+  "夫": {
+    "mean": "지아비 부",
+    "on": "ふ, ふう",
+    "kun": "おっと",
+    "rad": "大(큰 대)",
+    "mem": "큰(大) 사람이 상투를 튼 어른 남자, 지아비"
+  },
+  "人": {
+    "mean": "사람 인",
+    "on": "じん, にん",
+    "kun": "ひと",
+    "rad": "人(사람 인)",
+    "mem": "두 다리로 서서 걷는 사람의 옆모습"
+  },
+  "婦": {
+    "mean": "며느리 부",
+    "on": "ふ",
+    "kun": "-",
+    "rad": "女(계집 녀)",
+    "mem": "빗자루(帚)를 들고 집안을 돌보는 여자(女)"
+  },
+  "孫": {
+    "mean": "손자 손",
+    "on": "そん",
+    "kun": "まご",
+    "rad": "子(아들 자)",
+    "mem": "자식(子)의 실(系)처럼 이어지는 후손, 손자"
+  },
+  "親": {
+    "mean": "친할 친",
+    "on": "しん",
+    "kun": "おや, したしい",
+    "rad": "見(볼 견)",
+    "mem": "나무(木) 위에 서서(立) 자식을 지켜보는(見) 어버이"
+  },
+  "自": {
+    "mean": "스스로 자",
+    "on": "じ, し",
+    "kun": "みずから",
+    "rad": "自(스스로 자)",
+    "mem": "자기 자신을 가리킬 때 짚는 코의 모양"
+  },
+  "慢": {
+    "mean": "게으를 만",
+    "on": "まん",
+    "kun": "-",
+    "rad": "忄(마음 심)",
+    "mem": "마음(忄)이 풀어져 느슨하고(曼) 거만한 모습"
+  },
+  "友": {
+    "mean": "벗 우",
+    "on": "ゆう",
+    "kun": "とも",
+    "rad": "又(또 우)",
+    "mem": "두 손(又)을 맞잡고 서로 돕는 친구"
+  },
+  "情": {
+    "mean": "뜻 정",
+    "on": "じょう",
+    "kun": "なさけ",
+    "rad": "忄(마음 심)",
+    "mem": "마음(忄)속에 푸르게(青) 피어나는 감정과 정"
+  },
+  "交": {
+    "mean": "사귈 교",
+    "on": "こう",
+    "kun": "まじわる, かわす",
+    "rad": "亠(돼지해머리)",
+    "mem": "두 다리를 엇갈리게 꼬아 서로 사귀고 오가는 모습"
+  },
+  "際": {
+    "mean": "가 제",
+    "on": "さい",
+    "kun": "きわ",
+    "rad": "阝(언덕 부)",
+    "mem": "언덕(阝)과 제사(祭)가 만나는 경계와 사이"
+  },
+  "仲": {
+    "mean": "버금 중",
+    "on": "ちゅう",
+    "kun": "なか",
+    "rad": "亻(사람 인)",
+    "mem": "사람(亻)들 가운데(中) 서서 이어 주는 사이"
+  },
+  "間": {
+    "mean": "사이 간",
+    "on": "かん, けん",
+    "kun": "あいだ, ま",
+    "rad": "門(문 문)",
+    "mem": "문(門) 틈으로 해(日)가 비치는 사이 공간"
+  },
+  "輩": {
+    "mean": "무리 배",
+    "on": "はい",
+    "kun": "-",
+    "rad": "非(아닐 비)",
+    "mem": "수레(車)들이 양옆으로 나란히(非) 줄지어 선 무리"
+  },
+  "同": {
+    "mean": "같을 동",
+    "on": "どう",
+    "kun": "おなじ",
+    "rad": "口(입 구)",
+    "mem": "한 지붕(冂) 아래 한(一) 입(口)으로 같은 말을 함"
+  },
+  "得": {
+    "mean": "얻을 득",
+    "on": "とく",
+    "kun": "える, うる",
+    "rad": "彳(조금 걸을 척)",
+    "mem": "길을 가다(彳) 조개(貝·돈)를 손(寸)에 얻은 모습"
+  },
+  "支": {
+    "mean": "지탱할 지",
+    "on": "し",
+    "kun": "ささえる",
+    "rad": "支(지탱할 지)",
+    "mem": "손(又)으로 대나무 가지를 받쳐 지탱하는 모습"
+  },
+  "信": {
+    "mean": "믿을 신",
+    "on": "しん",
+    "kun": "-",
+    "rad": "亻(사람 인)",
+    "mem": "사람(亻)의 말(言)이 참되어 믿을 수 있음"
+  },
+  "結": {
+    "mean": "맺을 결",
+    "on": "けつ",
+    "kun": "むすぶ, ゆう",
+    "rad": "糸(실 사)",
+    "mem": "실(糸)을 길하게(吉) 단단히 묶어 매듭을 맺음"
+  },
+  "待": {
+    "mean": "기다릴 대",
+    "on": "たい",
+    "kun": "まつ",
+    "rad": "彳(조금 걸을 척)",
+    "mem": "길(彳)에서 관청(寺) 앞까지 서서 기다리는 모습"
+  },
+  "頼": {
+    "mean": "의뢰할 뢰",
+    "on": "らい",
+    "kun": "たのむ, たよる",
+    "rad": "頁(머리 혈)",
+    "mem": "묶음(束)을 내밀며 고개(頁) 숙여 부탁하고 의지함"
+  },
+  "事": {
+    "mean": "일 사",
+    "on": "じ",
+    "kun": "こと",
+    "rad": "亅(갈고리 궐)",
+    "mem": "손에 붓을 쥐고 맡은 일을 처리하는 모습"
+  },
+  "互": {
+    "mean": "서로 호",
+    "on": "ご",
+    "kun": "たがい",
+    "rad": "二(두 이)",
+    "mem": "양쪽 끝이 서로 맞물려 엇갈린 실패 모양"
+  },
+  "知": {
+    "mean": "알 지",
+    "on": "ち",
+    "kun": "しる",
+    "rad": "矢(화살 시)",
+    "mem": "화살(矢)처럼 빠르게 입(口)으로 척 알아맞힘"
+  },
+  "合": {
+    "mean": "합할 합",
+    "on": "ごう, がっ",
+    "kun": "あう, あわせる",
+    "rad": "口(입 구)",
+    "mem": "뚜껑과 그릇 입구(口)가 딱 맞물려 합쳐짐"
+  },
+  "怒": {
+    "mean": "성낼 노",
+    "on": "ど",
+    "kun": "いかる, おこる",
+    "rad": "心(마음 심)",
+    "mem": "마음(心)속에 억눌린 분노(奴)가 치밀어 성냄"
+  },
+  "鳴": {
+    "mean": "울 명",
+    "on": "めい",
+    "kun": "なく, なる",
+    "rad": "口(입 구)",
+    "mem": "새(鳥)가 입(口)을 벌려 우는 소리"
+  },
+  "個": {
+    "mean": "낱 개",
+    "on": "こ",
+    "kun": "-",
+    "rad": "亻(사람 인)",
+    "mem": "사람(亻) 하나하나를 따로(固) 세는 낱개"
+  },
+  "相": {
+    "mean": "서로 상",
+    "on": "そう, しょう",
+    "kun": "あい",
+    "rad": "目(눈 목)",
+    "mem": "나무(木)를 눈(目)으로 마주 보며 서로 살핌"
+  },
+  "手": {
+    "mean": "손 수",
+    "on": "しゅ",
+    "kun": "て",
+    "rad": "手(손 수)",
+    "mem": "다섯 손가락을 펼친 손바닥 모양"
+  },
+  "他": {
+    "mean": "다를 타",
+    "on": "た",
+    "kun": "ほか",
+    "rad": "亻(사람 인)",
+    "mem": "나 말고 또 다른(也) 사람(亻), 남"
+  },
+  "用": {
+    "mean": "쓸 용",
+    "on": "よう",
+    "kun": "もちいる",
+    "rad": "用(쓸 용)",
+    "mem": "울타리나 나무통을 짜서 실용적으로 쓰는 모습"
+  },
+  "深": {
+    "mean": "깊을 심",
+    "on": "しん",
+    "kun": "ふかい, ふかまる",
+    "rad": "氵(물 수)",
+    "mem": "물(氵)속 깊이(罙) 들어가 바닥을 재는 모습"
+  },
+  "別": {
+    "mean": "나눌 별",
+    "on": "べつ",
+    "kun": "わかれる",
+    "rad": "刂(칼 도)",
+    "mem": "칼(刂)로 뼈와 살을 발라내어 따로 나눔"
+  },
+  "申": {
+    "mean": "아뢸 신",
+    "on": "しん",
+    "kun": "もうす",
+    "rad": "田(밭 전)",
+    "mem": "번개가 뻗치듯 윗사람에게 말씀을 아뢰는 모습"
+  },
+  "訳": {
+    "mean": "번역할 역",
+    "on": "やく",
+    "kun": "わけ",
+    "rad": "言(말씀 언)",
+    "mem": "말(言)을 다른 말로 풀어(尺) 번역하고 이유를 설명함"
+  },
+  "各": {
+    "mean": "각각 각",
+    "on": "かく",
+    "kun": "おのおの",
+    "rad": "口(입 구)",
+    "mem": "제각기(夂) 자기 입(口)으로 따로 말하는 모습"
+  },
+  "迷": {
+    "mean": "헤맬 미",
+    "on": "めい",
+    "kun": "まよう",
+    "rad": "辶(쉬엄쉬엄 갈 착)",
+    "mem": "쌀(米)을 흩뿌린 듯한 길(辶)에서 방향을 잃고 헤맴"
+  },
+  "惑": {
+    "mean": "미혹할 혹",
+    "on": "わく",
+    "kun": "まどい",
+    "rad": "心(마음 심)",
+    "mem": "혹시(或)나 하는 마음에(心) 갈피를 못 잡고 흔들림"
+  },
+  "常": {
+    "mean": "항상 상",
+    "on": "じょう",
+    "kun": "つね",
+    "rad": "巾(수건 건)",
+    "mem": "항상 높게(尚) 걸어 두고 쓰는 수건(巾)처럼 늘 한결같음"
+  },
+  "暮": {
+    "mean": "저물 모",
+    "on": "ぼ",
+    "kun": "くれる, くらす",
+    "rad": "日(날 일)",
+    "mem": "풀(艹) 사이로 해(日)가 저물어 가는 저녁과 삶"
+  },
+  "一": {
+    "mean": "한 일",
+    "on": "いち, いつ",
+    "kun": "ひと, ひとつ",
+    "rad": "一(한 일)",
+    "mem": "손가락 하나를 옆으로 뉘어 숫자 1을 표시"
+  },
+  "普": {
+    "mean": "넓을 보",
+    "on": "ふ",
+    "kun": "-",
+    "rad": "日(날 일)",
+    "mem": "해(日)가 온 세상에 나란히(並) 널리 비추는 보통"
+  },
+  "段": {
+    "mean": "층계 단",
+    "on": "だん",
+    "kun": "-",
+    "rad": "殳(창 수)",
+    "mem": "깎아지른 절벽을 계단처럼 층층이 나눈 모습"
+  },
+  "基": {
+    "mean": "터 기",
+    "on": "き",
+    "kun": "もと, もとい",
+    "rad": "土(흙 토)",
+    "mem": "땅(土) 위에 네모난 틀(其)을 다져 놓은 기초"
+  },
+  "的": {
+    "mean": "과녁 적",
+    "on": "てき",
+    "kun": "まと",
+    "rad": "白(흰 백)",
+    "mem": "하얀(白) 과녁 중심을 국자(勺)처럼 찍어 맞히는 목표"
+  },
+  "偶": {
+    "mean": "짝 우",
+    "on": "ぐう",
+    "kun": "-",
+    "rad": "亻(사람 인)",
+    "mem": "사람(亻) 둘이 짝을 이루어 마주 선(禺) 우연한 짝"
+  },
+  "然": {
+    "mean": "그러할 연",
+    "on": "ぜん, ねん",
+    "kun": "-",
+    "rad": "灬(불 화)",
+    "mem": "불(灬)에 고기를 굽는 모습에서 '그러하다'는 뜻으로 쓰임"
+  },
+  "癖": {
+    "mean": "버릇 벽",
+    "on": "へき",
+    "kun": "くせ",
+    "rad": "疒(병질 엄)",
+    "mem": "병(疒)처럼 한쪽으로 치우쳐(辟) 굳어진 버릇"
+  },
+  "睡": {
+    "mean": "졸음 수",
+    "on": "すい",
+    "kun": "-",
+    "rad": "目(눈 목)",
+    "mem": "눈(目)이 무겁게 아래로 처지며(垂) 꾸벅꾸벅 조는 모습"
+  },
+  "眠": {
+    "mean": "잘 면",
+    "on": "みん",
+    "kun": "ねむる, ねむい",
+    "rad": "目(눈 목)",
+    "mem": "눈(目)을 감고 백성(民) 모두가 잠든 고요한 밤"
+  },
+  "映": {
+    "mean": "비칠 영",
+    "on": "えい",
+    "kun": "うつる, うつす, はえる",
+    "rad": "日(날 일)",
+    "mem": "햇빛(日)이 한가운데(央)로 비쳐 그림자가 비치는 모습"
+  },
+  "見": {
+    "mean": "볼 견",
+    "on": "けん",
+    "kun": "みる, みえる, みせる",
+    "rad": "見(볼 견)",
+    "mem": "눈(目) 아래 두 다리(儿)가 달린 사람, 즉 눈으로 봄"
+  },
+  "済": {
+    "mean": "건널 제",
+    "on": "さい",
+    "kun": "すむ, すます",
+    "rad": "氵(물 수)",
+    "mem": "물(氵)을 건너 일을 말끔히(斉) 끝마친 상태"
+  },
+  "郵": {
+    "mean": "우편 우",
+    "on": "ゆう",
+    "kun": "-",
+    "rad": "阝(고을 읍)",
+    "mem": "고을(阝)마다 역참을 두고 편지를 전달하는 우편"
+  },
+  "便": {
+    "mean": "편할 편/변",
+    "on": "べん, びん",
+    "kun": "たより",
+    "rad": "亻(사람 인)",
+    "mem": "사람(亻)이 불편한 것을 고쳐(更) 편하게 만듦"
+  },
+  "役": {
+    "mean": "부릴 역",
+    "on": "やく, えき",
+    "kun": "-",
+    "rad": "彳(조금 걸을 척)",
+    "mem": "길을 가며(彳) 손에 창(殳)을 들고 맡은 역할을 수행함"
+  },
+  "立": {
+    "mean": "설 립",
+    "on": "りつ, りゅう",
+    "kun": "たつ, たてる",
+    "rad": "立(설 립)",
+    "mem": "땅(一) 위에 두 다리를 딛고 똑바로 선 사람"
+  },
+  "助": {
+    "mean": "도울 조",
+    "on": "じょ",
+    "kun": "たすける, たすかる",
+    "rad": "力(힘 력)",
+    "mem": "더(且) 큰 힘(力)을 보태어 옆에서 도와줌"
+  },
+  "返": {
+    "mean": "돌아올 반",
+    "on": "へん",
+    "kun": "かえす, かえる",
+    "rad": "辶(쉬엄쉬엄 갈 착)",
+    "mem": "길(辶)을 반대로(反) 돌이켜 다시 돌아옴"
+  },
+  "納": {
+    "mean": "들일 납",
+    "on": "のう, なっ",
+    "kun": "おさめる, おさまる",
+    "rad": "糸(실 사)",
+    "mem": "실(糸)을 안(内)으로 차곡차곡 들여보내 바침"
+  },
+  "留": {
+    "mean": "머무를 류",
+    "on": "りゅう, る",
+    "kun": "とめる, とまる",
+    "rad": "田(밭 전)",
+    "mem": "밭(田)에 물이 고여 빠져나가지 않고 머물러 있음"
+  },
+  "守": {
+    "mean": "지킬 수",
+    "on": "しゅ, す",
+    "kun": "まもる, もり",
+    "rad": "宀(집 면)",
+    "mem": "집(宀) 안에서 법도(寸)를 지키며 보살피는 모습"
+  },
+  "番": {
+    "mean": "차례 번",
+    "on": "ばん",
+    "kun": "-",
+    "rad": "田(밭 전)",
+    "mem": "밭(田)에 짐승 발자국(釆)이 차례대로 찍힌 번호"
+  },
+  "電": {
+    "mean": "번개 전",
+    "on": "でん",
+    "kun": "-",
+    "rad": "雨(비 우)",
+    "mem": "비(雨) 구름 아래 번쩍 치는 번개와 전기"
+  },
+  "話": {
+    "mean": "말씀 화",
+    "on": "わ",
+    "kun": "はなす, はなし",
+    "rad": "言(말씀 언)",
+    "mem": "혀(舌)를 움직여 말(言)을 건네는 이야기"
+  },
+  "放": {
+    "mean": "놓을 방",
+    "on": "ほう",
+    "kun": "はなす, はなつ",
+    "rad": "攵(칠 복)",
+    "mem": "네모(方) 밖으로 손(攵)을 뻗어 자유롭게 풀어놓음"
+  },
+  "騒": {
+    "mean": "떠들 소",
+    "on": "そう",
+    "kun": "さわぐ, さわがしい",
+    "rad": "馬(말 마)",
+    "mem": "말(馬)들이 놀라 벼룩(蚤) 뛴 듯 요란하게 떠듦"
+  },
+  "会": {
+    "mean": "모일 회",
+    "on": "かい, え",
+    "kun": "あう",
+    "rad": "人(사람 인)",
+    "mem": "지붕 아래 여러 사람이 모여 이야기를 나누는 모임"
+  },
+  "計": {
+    "mean": "셀 계",
+    "on": "けい",
+    "kun": "はかる",
+    "rad": "言(말씀 언)",
+    "mem": "말(言)로 열(十)까지 숫자를 세어 계산함"
+  },
+  "払": {
+    "mean": "떨칠 불",
+    "on": "ふつ",
+    "kun": "はらう",
+    "rad": "扌(손 수)",
+    "mem": "손(扌)으로 먼지를 툭툭 털어내며 값을 치름"
+  },
+  "稼": {
+    "mean": "심을 가",
+    "on": "か",
+    "kun": "かせぐ",
+    "rad": "禾(벼 화)",
+    "mem": "집(家)에 벼(禾)를 거둬들이려고 부지런히 일해 돈을 벎"
+  },
+  "転": {
+    "mean": "구를 전",
+    "on": "てん",
+    "kun": "ころがる, ころぶ",
+    "rad": "車(수레 거)",
+    "mem": "수레(車) 바퀴가 떼굴떼굴 굴러서 방향이 바뀜"
+  },
+  "困": {
+    "mean": "곤할 곤",
+    "on": "こん",
+    "kun": "こまる",
+    "rad": "囗(에워쌀 위)",
+    "mem": "나무(木)가 사방(囗)에 갇혀 자라지 못해 곤란함"
+  },
+  "割": {
+    "mean": "나눌 할",
+    "on": "かつ",
+    "kun": "わる, われる",
+    "rad": "刂(칼 도)",
+    "mem": "칼(刂)로 사방이 막힌 것을 쪼개어(害) 나누는 모습"
+  },
+  "苦": {
+    "mean": "쓸 고",
+    "on": "く",
+    "kun": "くるしい, にがい",
+    "rad": "艹(풀 초)",
+    "mem": "오래된(古) 풀(艹)을 씹듯 입안이 쓰고 괴로움"
+  },
+  "労": {
+    "mean": "일할 로",
+    "on": "ろう",
+    "kun": "-",
+    "rad": "力(힘 력)",
+    "mem": "등불 아래서 온 힘(力)을 다해 수고롭게 일함"
+  },
+  "切": {
+    "mean": "끊을 절",
+    "on": "せつ, さい",
+    "kun": "きる, きれる",
+    "rad": "刀(칼 도)",
+    "mem": "일곱(七) 조각으로 칼(刀)로 싹둑 자르는 모습"
+  },
+  "入": {
+    "mean": "들 입",
+    "on": "にゅう",
+    "kun": "いる, はいる, いれる",
+    "rad": "入(들 입)",
+    "mem": "안쪽을 향해 뾰족하게 들어가는 화살촉 모양"
+  },
+  "横": {
+    "mean": "가로 횡",
+    "on": "おう",
+    "kun": "よこ",
+    "rad": "木(나무 목)",
+    "mem": "나무(木) 대들보가 누런(黄) 빛처럼 가로로 길게 놓임"
+  },
+  "茶": {
+    "mean": "차 차/다",
+    "on": "ちゃ, さ",
+    "kun": "-",
+    "rad": "艹(풀 초)",
+    "mem": "풀(艹)과 나무(木) 사이에서 사람(人)이 딴 찻잎"
+  },
+  "腹": {
+    "mean": "배 복",
+    "on": "ふく",
+    "kun": "はら",
+    "rad": "月(고기 육)",
+    "mem": "몸(月)에서 밥을 먹으면 다시(复) 불룩해지는 배"
+  },
+  "気": {
+    "mean": "기운 기",
+    "on": "き, け",
+    "kun": "-",
+    "rad": "气(기운 기)",
+    "mem": "쌀(米)을 지을 때 피어오르는 김(气) 같은 기운"
+  },
+  "最": {
+    "mean": "가장 최",
+    "on": "さい",
+    "kun": "もっとも",
+    "rad": "曰(가로 왈)",
+    "mem": "취합한 것(取) 중에 맨 꼭대기에 올라간 최고"
+  },
+  "新": {
+    "mean": "새 신",
+    "on": "しん",
+    "kun": "あたらしい, あらた",
+    "rad": "斤(도끼 근)",
+    "mem": "나무(木)를 도끼(斤)로 막 베어 내어 싱싱하고 새로움"
+  },
+  "古": {
+    "mean": "옛 고",
+    "on": "こ",
+    "kun": "ふるい",
+    "rad": "口(입 구)",
+    "mem": "열(十) 세대 입(口)을 거쳐 전해 내려온 옛날 이야기"
+  },
+  "商": {
+    "mean": "장사 상",
+    "on": "しょう",
+    "kun": "あきなう",
+    "rad": "口(입 구)",
+    "mem": "안에서 값을 매겨 입(口)으로 흥정하며 장사함"
+  },
+  "品": {
+    "mean": "물건 품",
+    "on": "ひん",
+    "kun": "しな",
+    "rad": "口(입 구)",
+    "mem": "입(口) 세 개처럼 물건들이 여러 종류로 쌓인 상품"
+  },
+  "短": {
+    "mean": "짧을 단",
+    "on": "たん",
+    "kun": "みじかい",
+    "rad": "矢(화살 시)",
+    "mem": "화살(矢)과 콩(豆)을 나란히 대어 보니 길이가 짧음"
+  },
+  "厚": {
+    "mean": "두터울 후",
+    "on": "こう",
+    "kun": "あつい",
+    "rad": "厂(민엄호)",
+    "mem": "언덕(厂) 아래 돌과 흙이 겹겹이 쌓여 두터움"
+  },
+  "底": {
+    "mean": "밑 저",
+    "on": "てい",
+    "kun": "そこ",
+    "rad": "广(집 엄)",
+    "mem": "집(广) 가장 낮은(氏) 곳에 깔려 있는 바닥"
+  },
+  "身": {
+    "mean": "몸 신",
+    "on": "しん",
+    "kun": "み",
+    "rad": "身(몸 신)",
+    "mem": "아이를 품어 배가 불룩 나온 사람의 옆모습"
+  },
+  "大": {
+    "mean": "큰 대",
+    "on": "だい, たい",
+    "kun": "おおきい",
+    "rad": "大(큰 대)",
+    "mem": "사람이 양팔과 두 다리를 활짝 벌려 크게 보임"
+  },
+  "模": {
+    "mean": "본뜰 모",
+    "on": "も, ぼ",
+    "kun": "-",
+    "rad": "木(나무 목)",
+    "mem": "나무(木)로 본(莫)을 떠서 똑같이 찍어 내는 틀"
+  },
+  "様": {
+    "mean": "모양 양",
+    "on": "よう",
+    "kun": "さま",
+    "rad": "木(나무 목)",
+    "mem": "나무(木)로 만든 모양이 양(羊)처럼 온순한 모습"
+  },
+  "柄": {
+    "mean": "자루 병",
+    "on": "へい",
+    "kun": "がら, え",
+    "rad": "木(나무 목)",
+    "mem": "나무(木)로 만든 연장(丙)의 손잡이, 그리고 무늬"
+  },
+  "緑": {
+    "mean": "푸를 록",
+    "on": "りょく, ろく",
+    "kun": "みどり",
+    "rad": "糸(실 사)",
+    "mem": "실(糸)에 푸른빛 물감을 들인(彔) 초록색"
+  },
+  "銀": {
+    "mean": "은 은",
+    "on": "ぎん",
+    "kun": "-",
+    "rad": "金(쇠 금)",
+    "mem": "쇠(金) 중에서도 눈으로 보기에(艮) 하얗게 빛나는 은"
+  },
+  "色": {
+    "mean": "빛 색",
+    "on": "しょく, しき",
+    "kun": "いろ",
+    "rad": "色(빛 색)",
+    "mem": "사람 얼굴에 드러나는 기색과 다양한 빛깔"
+  },
+  "材": {
+    "mean": "재목 재",
+    "on": "ざい",
+    "kun": "-",
+    "rad": "木(나무 목)",
+    "mem": "나무(木)를 베어 쓸모 있는 재주(才)에 쓰는 재료"
+  },
+  "料": {
+    "mean": "헤아릴 료",
+    "on": "りょう",
+    "kun": "-",
+    "rad": "斗(말 두)",
+    "mem": "쌀(米)을 말(斗)로 되어 재료의 양을 헤아림"
+  },
+  "原": {
+    "mean": "언덕 원",
+    "on": "げん",
+    "kun": "はら",
+    "rad": "厂(민엄호)",
+    "mem": "언덕(厂) 아래 샘물(泉)이 솟아나는 근원"
+  },
+  "満": {
+    "mean": "찰 만",
+    "on": "まん",
+    "kun": "みちる, みたす",
+    "rad": "氵(물 수)",
+    "mem": "물(氵)이 그릇 끝까지 찰랑찰랑 가득 찬 모습"
+  },
+  "足": {
+    "mean": "발 족",
+    "on": "そく",
+    "kun": "あし, たりる, たす",
+    "rad": "足(발 족)",
+    "mem": "무릎 아래 정강이와 발바닥 모양, 그리고 넉넉함"
+  },
+  "実": {
+    "mean": "열매 실",
+    "on": "じつ",
+    "kun": "み, みのる",
+    "rad": "宀(집 면)",
+    "mem": "집(宀) 안에 열매와 곡식이 알차게 꽉 찬 모습"
+  },
+  "種": {
+    "mean": "씨 종",
+    "on": "しゅ",
+    "kun": "たね",
+    "rad": "禾(벼 화)",
+    "mem": "무겁게(重) 영근 벼(禾)에서 받아 둔 씨앗과 종류"
+  },
+  "類": {
+    "mean": "무리 류",
+    "on": "るい",
+    "kun": "たぐい",
+    "rad": "頁(머리 혈)",
+    "mem": "쌀(米)과 개(犬)의 머리(頁)처럼 비슷한 것끼리 모은 무리"
+  },
+  "量": {
+    "mean": "헤아릴 량",
+    "on": "りょう",
+    "kun": "はかる",
+    "rad": "里(마을 리)",
+    "mem": "해(日) 아래 밭(里)의 무게와 부피를 달아 보는 양"
+  },
+  "多": {
+    "mean": "많을 다",
+    "on": "た",
+    "kun": "おおい",
+    "rad": "夕(저녁 석)",
+    "mem": "저녁(夕)이 두 번 겹쳐 올 만큼 시간과 수가 많음"
+  },
+  "上": {
+    "mean": "위 상",
+    "on": "じょう",
+    "kun": "うえ, あげる, あがる",
+    "rad": "一(한 일)",
+    "mem": "기준선(一) 위에 점이 찍혀 위쪽을 가리킴"
+  },
+  "送": {
+    "mean": "보낼 송",
+    "on": "そう",
+    "kun": "おくる",
+    "rad": "辶(쉬엄쉬엄 갈 착)",
+    "mem": "길(辶) 끝까지 배웅하며 물건이나 사람을 보냄"
+  },
+  "配": {
+    "mean": "나눌 배",
+    "on": "はい",
+    "kun": "くばる",
+    "rad": "酉(닭 유)",
+    "mem": "술단지(酉)를 옆 사람(己)에게 차례로 나누어 줌"
+  },
+  "達": {
+    "mean": "통달할 달",
+    "on": "たつ",
+    "kun": "-",
+    "rad": "辶(쉬엄쉬엄 갈 착)",
+    "mem": "길(辶)을 막힘없이 뚫고 나아가 목적지에 다다름"
+  },
+  "扱": {
+    "mean": "거둘 급",
+    "on": "きゅう",
+    "kun": "あつかう",
+    "rad": "扌(손 수)",
+    "mem": "손(扌)으로 꼼꼼히 끌어모아(及) 조심스레 다룸"
+  },
+  "専": {
+    "mean": "오로지 전",
+    "on": "せん",
+    "kun": "もっぱら",
+    "rad": "寸(마디 촌)",
+    "mem": "손(寸)으로 실패 하나만 돌리며 오로지 한 길만 팜"
+  },
+  "価": {
+    "mean": "값 가",
+    "on": "か",
+    "kun": "あたい",
+    "rad": "亻(사람 인)",
+    "mem": "사람(亻)이 시장에서 물건의 값을 매기는(西) 가치"
+  },
+  "格": {
+    "mean": "격식 격",
+    "on": "かく, こう",
+    "kun": "-",
+    "rad": "木(나무 목)",
+    "mem": "나무(木) 창살이 각각(各) 짜여 이룬 격식과 기준"
+  },
+  "引": {
+    "mean": "끌 인",
+    "on": "いん",
+    "kun": "ひく, ひける",
+    "rad": "弓(활 궁)",
+    "mem": "활(弓) 시위를 손으로 힘껏 뒤로 당겨 끄는 모습"
+  },
+  "決": {
+    "mean": "결단할 결",
+    "on": "けつ",
+    "kun": "きめる, きまる",
+    "rad": "氵(물 수)",
+    "mem": "물(氵)줄기가 둑을 터뜨리듯(夬) 단호하게 결정함"
+  },
+  "心": {
+    "mean": "마음 심",
+    "on": "しん",
+    "kun": "こころ",
+    "rad": "心(마음 심)",
+    "mem": "심장이 뛰며 피를 보내는 모습을 본뜬 마음"
+  },
+  "換": {
+    "mean": "바꿀 환",
+    "on": "かん",
+    "kun": "かえる, かわる",
+    "rad": "扌(손 수)",
+    "mem": "손(扌)으로 두 물건을 서로 맞바꾸어(奐) 교환함"
+  },
+  "発": {
+    "mean": "필 발",
+    "on": "はつ, ほつ",
+    "kun": "-",
+    "rad": "癶(필 발)",
+    "mem": "두 발(癶)을 내딛고 활(弓)을 쏘듯 힘차게 출발함"
+  },
+  "売": {
+    "mean": "팔 매",
+    "on": "ばい",
+    "kun": "うる, うれる",
+    "rad": "士(선비 사)",
+    "mem": "물건을 머리 위에 이고 내다 파는(買의 변형) 모습"
+  },
+  "販": {
+    "mean": "팔 판",
+    "on": "はん",
+    "kun": "-",
+    "rad": "貝(조개 패)",
+    "mem": "돈(貝)을 받고 물건을 되돌려(反) 파는 장사"
+  },
+  "戻": {
+    "mean": "어그러질 려",
+    "on": "れい",
+    "kun": "もどす, もどる",
+    "rad": "戸(지게 호)",
+    "mem": "문(戸) 아래 개(犬)가 몸을 비틀어 되돌아오는 모습"
+  }
+};
+
+const DEFAULT_WORDS = [
+  {
+    "id": "d16_01",
+    "kanji": "本日",
+    "kana": "ほんじつ",
+    "meaning": "오늘, 금일",
+    "exJa": "本日の営業は終了しました。",
+    "exKo": "오늘 영업은 종료되었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_02",
+    "kanji": "明日",
+    "kana": "あした / あす",
+    "meaning": "내일",
+    "exJa": "明日は朝から雨だそうです。",
+    "exKo": "내일은 아침부터 비가 온대요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_03",
+    "kanji": "前日",
+    "kana": "ぜんじつ",
+    "meaning": "전날",
+    "exJa": "旅行の前日に荷物をまとめました。",
+    "exKo": "여행 전날에 짐을 쌌습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_04",
+    "kanji": "当日",
+    "kana": "とうじつ",
+    "meaning": "당일",
+    "exJa": "当日の予約も大丈夫ですか。",
+    "exKo": "당일 예약도 괜찮나요?",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_05",
+    "kanji": "翌日",
+    "kana": "よくじつ",
+    "meaning": "다음 날, 익일",
+    "exJa": "試験の翌日に結果が出ました。",
+    "exKo": "시험 다음 날에 결과가 나왔습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_06",
+    "kanji": "後日",
+    "kana": "ごじつ",
+    "meaning": "후일, 훗날",
+    "exJa": "詳細は後日メールでお送りします。",
+    "exKo": "자세한 내용은 추후 메일로 보내드리겠습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_07",
+    "kanji": "半日",
+    "kana": "はんにち",
+    "meaning": "반나절, 반일",
+    "exJa": "掃除だけで半日かかりました。",
+    "exKo": "청소하는 데만 반나절이 걸렸습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_08",
+    "kanji": "平日",
+    "kana": "へいじつ",
+    "meaning": "평일",
+    "exJa": "平日の昼はカフェが空いています。",
+    "exKo": "평일 낮에는 카페가 한산합니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_09",
+    "kanji": "中旬",
+    "kana": "ちゅうじゅん",
+    "meaning": "중순",
+    "exJa": "来月の中旬に出張があります。",
+    "exKo": "다음 달 중순에 출장이 있습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_10",
+    "kanji": "月日",
+    "kana": "つきひ / がっぴ",
+    "meaning": "세월 / 월일",
+    "exJa": "月日が経つのは本当に早いです。",
+    "exKo": "세월이 흐르는 것은 정말 빠릅니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_11",
+    "kanji": "年中",
+    "kana": "ねんじゅう",
+    "meaning": "일 년 내내, 연중",
+    "exJa": "ここは年中暖かいところです。",
+    "exKo": "여기는 일 년 내내 따뜻한 곳입니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_12",
+    "kanji": "次の年",
+    "kana": "つぎのとし",
+    "meaning": "다음 해",
+    "exJa": "次の年の春に日本へ行きました。",
+    "exKo": "다음 해 봄에 일본에 갔습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_13",
+    "kanji": "翌年",
+    "kana": "よくねん / よくとし",
+    "meaning": "다음 해, 이듬해",
+    "exJa": "翌年に新しい会社へ入りました。",
+    "exKo": "이듬해에 새 회사에 들어갔습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_14",
+    "kanji": "後で",
+    "kana": "あとで",
+    "meaning": "나중에, 이따가",
+    "exJa": "後でゆっくり話しましょう。",
+    "exKo": "이따가 천천히 이야기합시다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_15",
+    "kanji": "以降",
+    "kana": "いこう",
+    "meaning": "이후",
+    "exJa": "来週以降の予定を教えてください。",
+    "exKo": "다음 주 이후 일정을 알려주세요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_16",
+    "kanji": "直後",
+    "kana": "ちょくご",
+    "meaning": "직후",
+    "exJa": "地震の直後は外に出ないでください。",
+    "exKo": "지진 직후에는 밖으로 나가지 마세요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_17",
+    "kanji": "後期",
+    "kana": "こうき",
+    "meaning": "후기",
+    "exJa": "後期の授業が来月から始まります。",
+    "exKo": "후기 수업이 다음 달부터 시작됩니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_18",
+    "kanji": "早速",
+    "kana": "さっそく",
+    "meaning": "곧바로, 즉시",
+    "exJa": "お返事をいただき、早速確認しました。",
+    "exKo": "답장을 받아 바로 확인했습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_19",
+    "kanji": "さっき",
+    "kana": "さっき",
+    "meaning": "아까, 방금 전",
+    "exJa": "さっき駅の前で友達に会いました。",
+    "exKo": "아까 역 앞에서 친구를 만났습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_20",
+    "kanji": "少し前に",
+    "kana": "すこしまえに",
+    "meaning": "조금 전에",
+    "exJa": "少し前に電話がかかってきました。",
+    "exKo": "조금 전에 전화가 걸려 왔습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_21",
+    "kanji": "たまたま",
+    "kana": "たまたま",
+    "meaning": "우연히, 마침",
+    "exJa": "たまたま見つけた店がおいしかったです。",
+    "exKo": "우연히 찾은 가게가 맛있었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_22",
+    "kanji": "たった",
+    "kana": "たった",
+    "meaning": "단, 겨우",
+    "exJa": "たった5分で終わりました。",
+    "exKo": "겨우 5분 만에 끝났습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_23",
+    "kanji": "しばらく",
+    "kana": "しばらく",
+    "meaning": "잠시, 한동안",
+    "exJa": "しばらくここでお待ちください。",
+    "exKo": "잠시 여기서 기다려 주세요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_24",
+    "kanji": "この頃",
+    "kana": "このごろ",
+    "meaning": "요즘, 최근",
+    "exJa": "この頃だんだん寒くなってきました。",
+    "exKo": "요즘 점점 추워지고 있습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_25",
+    "kanji": "とっくに",
+    "kana": "とっくに",
+    "meaning": "벌써, 이미",
+    "exJa": "その本はとっくに読み終わりました。",
+    "exKo": "그 책은 벌써 다 읽었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_26",
+    "kanji": "朝晩",
+    "kana": "あさばん",
+    "meaning": "아침저녁",
+    "exJa": "朝晩は冷えるので気をつけてください。",
+    "exKo": "아침저녁은 쌀쌀하니 조심하세요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_27",
+    "kanji": "経つ",
+    "kana": "たつ",
+    "meaning": "시간이 지나다, 흐르다",
+    "exJa": "卒業してからもう3年経ちました。",
+    "exKo": "졸업한 지 벌써 3년이 지났습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_28",
+    "kanji": "過ぎる",
+    "kana": "すぎる",
+    "meaning": "지나다, 넘기다",
+    "exJa": "12時を過ぎたら寝ようと思います。",
+    "exKo": "12시가 지나면 자려고 합니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_29",
+    "kanji": "明ける",
+    "kana": "あける",
+    "meaning": "날·해가 밝다, 새다",
+    "exJa": "梅雨が開けて夏が来ました。",
+    "exKo": "장마가 끝나고 여름이 왔습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_30",
+    "kanji": "夜が明ける",
+    "kana": "よがあける",
+    "meaning": "날이 새다, 동이 트다",
+    "exJa": "話していたら夜が明けてしまいました。",
+    "exKo": "이야기하다 보니 날이 새 버렸습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_31",
+    "kanji": "数字",
+    "kana": "すうじ",
+    "meaning": "숫자",
+    "exJa": "この数字をもう一度確認してください。",
+    "exKo": "이 숫자를 한 번 더 확인해 주세요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_32",
+    "kanji": "秒",
+    "kana": "びょう",
+    "meaning": "초",
+    "exJa": "あと10秒で始まります。",
+    "exKo": "앞으로 10초 뒤에 시작합니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_33",
+    "kanji": "複数",
+    "kana": "ふくすう",
+    "meaning": "복수 (여럿)",
+    "exJa": "複数の候補から一つを選びます。",
+    "exKo": "여러 후보 중에서 하나를 고릅니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_34",
+    "kanji": "約",
+    "kana": "やく",
+    "meaning": "약, 대략",
+    "exJa": "家から駅まで約10分かかります。",
+    "exKo": "집에서 역까지 약 10분 걸립니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_35",
+    "kanji": "およそ",
+    "kana": "およそ",
+    "meaning": "대략, 약",
+    "exJa": "およそ100人くらい集まりました。",
+    "exKo": "대략 100명 정도 모였습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_36",
+    "kanji": "倍",
+    "kana": "ばい",
+    "meaning": "배",
+    "exJa": "去年の倍くらい忙しくなりました。",
+    "exKo": "작년의 두 배 정도 바빠졌습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_37",
+    "kanji": "程度",
+    "kana": "ていど",
+    "meaning": "정도",
+    "exJa": "1時間程度なら大丈夫です。",
+    "exKo": "1시간 정도라면 괜찮습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_38",
+    "kanji": "余る",
+    "kana": "あまる",
+    "meaning": "남다",
+    "exJa": "時間が少し余ったので散歩しました。",
+    "exKo": "시간이 조금 남아서 산책했습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d16_39",
+    "kanji": "分ける",
+    "kana": "わける",
+    "meaning": "나누다",
+    "exJa": "みんなでケーキを分けましょう。",
+    "exKo": "다 같이 케이크를 나눕시다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_01",
+    "kanji": "娘",
+    "kana": "むすめ",
+    "meaning": "딸",
+    "exJa": "娘は来年小学校に入ります。",
+    "exKo": "딸은 내년에 초등학교에 들어갑니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_02",
+    "kanji": "息子",
+    "kana": "むすこ",
+    "meaning": "아들",
+    "exJa": "息子はサッカーが大好きです。",
+    "exKo": "아들은 축구를 아주 좋아합니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_03",
+    "kanji": "家内",
+    "kana": "かない",
+    "meaning": "(자신의) 아내",
+    "exJa": "家内も一緒に行く予定です。",
+    "exKo": "아내도 같이 갈 예정입니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_04",
+    "kanji": "夫人",
+    "kana": "ふじん",
+    "meaning": "부인",
+    "exJa": "社長夫人もパーティーに来られました。",
+    "exKo": "사장님 부인도 파티에 오셨습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_05",
+    "kanji": "夫婦",
+    "kana": "ふうふ",
+    "meaning": "부부",
+    "exJa": "あの夫婦はとても仲がいいです。",
+    "exKo": "저 부부는 사이가 아주 좋습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_06",
+    "kanji": "孫",
+    "kana": "まご",
+    "meaning": "손자, 손녀",
+    "exJa": "週末に孫が遊びに来ます。",
+    "exKo": "주말에 손주가 놀러 옵니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_07",
+    "kanji": "めい",
+    "kana": "めい",
+    "meaning": "조카딸 (여조카)",
+    "exJa": "めいに誕生日プレゼントを買いました。",
+    "exKo": "여조카에게 생일 선물을 샀습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_08",
+    "kanji": "親しい",
+    "kana": "したしい",
+    "meaning": "친하다, 가깝다",
+    "exJa": "親しい友人とカフェに行きました。",
+    "exKo": "친한 친구와 카페에 갔습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_09",
+    "kanji": "ばらばら",
+    "kana": "ばらばら",
+    "meaning": "뿔뿔이, 제각각",
+    "exJa": "みんなの意見がばらばらです。",
+    "exKo": "모두의 의견이 제각각입니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_10",
+    "kanji": "しゃべる",
+    "kana": "しゃべる",
+    "meaning": "수다 떨다, 말하다",
+    "exJa": "友達と2時間もしゃべりました。",
+    "exKo": "친구와 2시간이나 수다를 떨었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_11",
+    "kanji": "自慢",
+    "kana": "じまん",
+    "meaning": "자랑",
+    "exJa": "母の料理は私の自慢です。",
+    "exKo": "어머니의 요리는 제 자랑입니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_12",
+    "kanji": "友情",
+    "kana": "ゆうじょう",
+    "meaning": "우정",
+    "exJa": "二人の友情はずっと続いています。",
+    "exKo": "두 사람의 우정은 계속 이어지고 있습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_13",
+    "kanji": "交際",
+    "kana": "こうさい",
+    "meaning": "교제, 사귐",
+    "exJa": "近所の人との交際を大切にしています。",
+    "exKo": "이웃 사람과의 교제를 소중히 여깁니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_14",
+    "kanji": "仲間",
+    "kana": "なかま",
+    "meaning": "동료, 친구",
+    "exJa": "同じ趣味の仲間と集まりました。",
+    "exKo": "같은 취미의 동료들과 모였습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_15",
+    "kanji": "後輩",
+    "kana": "こうはい",
+    "meaning": "후배",
+    "exJa": "会社の後輩に仕事を教えました。",
+    "exKo": "회사 후배에게 일을 가르쳤습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_16",
+    "kanji": "同期",
+    "kana": "どうき",
+    "meaning": "동기",
+    "exJa": "大学の同期と久しぶりに飲みました。",
+    "exKo": "대학 동기와 오랜만에 술을 마셨습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_17",
+    "kanji": "得る",
+    "kana": "える / うる",
+    "meaning": "얻다",
+    "exJa": "いい経験を得ることができました。",
+    "exKo": "좋은 경험을 얻을 수 있었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_18",
+    "kanji": "支える",
+    "kana": "ささえる",
+    "meaning": "지탱하다, 뒷받침하다",
+    "exJa": "家族がいつも私を支えてくれます。",
+    "exKo": "가족이 항상 저를 지탱해 줍니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_19",
+    "kanji": "信じる",
+    "kana": "しんじる",
+    "meaning": "믿다",
+    "exJa": "自分の力を信じて頑張ります。",
+    "exKo": "내 힘을 믿고 열심히 하겠습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_20",
+    "kanji": "結ぶ",
+    "kana": "むすぶ",
+    "meaning": "맺다, 묶다",
+    "exJa": "しっかりひもを結んでください。",
+    "exKo": "끈을 단단히 묶어 주세요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_21",
+    "kanji": "期待",
+    "kana": "きたい",
+    "meaning": "기대",
+    "exJa": "新しい映画にとても期待しています。",
+    "exKo": "새 영화를 아주 기대하고 있습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_22",
+    "kanji": "頼る",
+    "kana": "たよる",
+    "meaning": "의지하다, 기대다",
+    "exJa": "困った時は友達に頼ってもいいですよ。",
+    "exKo": "곤란할 때는 친구에게 의지해도 돼요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_23",
+    "kanji": "事情",
+    "kana": "じじょう",
+    "meaning": "사정",
+    "exJa": "家庭の事情で休むことになりました。",
+    "exKo": "가정 사정으로 쉬게 되었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_24",
+    "kanji": "お互いに",
+    "kana": "おたがいに",
+    "meaning": "서로",
+    "exJa": "お互いに助け合いましょう。",
+    "exKo": "서로 도우며 지냅시다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_25",
+    "kanji": "知り合う",
+    "kana": "しりあう",
+    "meaning": "서로 알게 되다",
+    "exJa": "旅行先で彼と知り合いました。",
+    "exKo": "여행지에서 그와 알게 되었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_26",
+    "kanji": "怒鳴る",
+    "kana": "どなる",
+    "meaning": "고함치다, 소리 지르다",
+    "exJa": "そんなに大きな声で怒鳴らないでください。",
+    "exKo": "그렇게 큰 소리로 소리 지르지 마세요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_27",
+    "kanji": "個人",
+    "kana": "こじん",
+    "meaning": "개인",
+    "exJa": "これは個人の意見にすぎません。",
+    "exKo": "이것은 개인의 의견일 뿐입니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_28",
+    "kanji": "相手",
+    "kana": "あいて",
+    "meaning": "상대, 상대방",
+    "exJa": "相手の気持ちを考えることが大切です。",
+    "exKo": "상대방의 기분을 생각하는 것이 중요합니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_29",
+    "kanji": "他人",
+    "kana": "たにん",
+    "meaning": "타인, 남",
+    "exJa": "他人に迷惑をかけてはいけません。",
+    "exKo": "남에게 폐를 끼치면 안 됩니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_30",
+    "kanji": "知人",
+    "kana": "ちじん",
+    "meaning": "지인, 아는 사람",
+    "exJa": "知人の紹介でその店を知りました。",
+    "exKo": "지인의 소개로 그 가게를 알게 되었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_31",
+    "kanji": "信用",
+    "kana": "しんよう",
+    "meaning": "신용",
+    "exJa": "約束を守って信用を得ました。",
+    "exKo": "약속을 지켜서 신용을 얻었습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_32",
+    "kanji": "信頼",
+    "kana": "しんらい",
+    "meaning": "신뢰",
+    "exJa": "彼女はみんなから信頼されています。",
+    "exKo": "그녀는 모두에게 신뢰받고 있습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_33",
+    "kanji": "深まる",
+    "kana": "ふかまる",
+    "meaning": "깊어지다",
+    "exJa": "秋が深まってきましたね。",
+    "exKo": "가을이 깊어졌네요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_34",
+    "kanji": "別れる",
+    "kana": "わかれる",
+    "meaning": "헤어지다, 이별하다",
+    "exJa": "駅で友達と別れました。",
+    "exKo": "역에서 친구와 헤어졌습니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_35",
+    "kanji": "申し訳ない",
+    "kana": "もうしわけない",
+    "meaning": "죄송하다, 면목 없다",
+    "exJa": "遅れて本当に申し訳ありません。",
+    "exKo": "늦어서 정말 죄송합니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_36",
+    "kanji": "各自",
+    "kana": "かくじ",
+    "meaning": "각자",
+    "exJa": "昼ご飯は各自で用意してください。",
+    "exKo": "점심은 각자 준비해 주세요.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_37",
+    "kanji": "迷惑",
+    "kana": "めいわく",
+    "meaning": "폐, 민폐",
+    "exJa": "ご迷惑をおかけしてすみません。",
+    "exKo": "폐를 끼쳐서 죄송합니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_38",
+    "kanji": "おわびする",
+    "kana": "おわびする",
+    "meaning": "사과하다, 사죄하다",
+    "exJa": "ミスについておわびいたします。",
+    "exKo": "실수에 대해 사과드립니다.",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d17_39",
+    "kanji": "おじゃまする",
+    "kana": "おじゃまする",
+    "meaning": "실례하다, 방문하다",
+    "exJa": "明日、お宅におじゃまします。",
+    "exKo": "내일 댁에 실례하겠습니다(찾아뵙겠습니다).",
+    "tag": "16~17일차"
+  },
+  {
+    "id": "d18_01",
+    "kanji": "日常",
+    "kana": "にちじょう",
+    "meaning": "일상",
+    "exJa": "日常の生活に戻りました。",
+    "exKo": "일상생활로 돌아왔습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_02",
+    "kanji": "暮らす",
+    "kana": "くらす",
+    "meaning": "살다, 생활하다",
+    "exJa": "東京で楽しく暮らしています。",
+    "exKo": "도쿄에서 즐겁게 살고 있습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_03",
+    "kanji": "一人暮らし",
+    "kana": "ひとりぐらし",
+    "meaning": "혼자 살기, 자취",
+    "exJa": "大学から一人暮らしを始めました。",
+    "exKo": "대학 때부터 자취를 시작했습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_04",
+    "kanji": "普段",
+    "kana": "ふだん",
+    "meaning": "평소, 평상시",
+    "exJa": "普段は家でご飯を食べます。",
+    "exKo": "평소에는 집에서 밥을 먹습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_05",
+    "kanji": "常に",
+    "kana": "つねに",
+    "meaning": "늘, 항상",
+    "exJa": "常に新しいことを学んでいます。",
+    "exKo": "항상 새로운 것을 배우고 있습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_06",
+    "kanji": "基本的だ",
+    "kana": "きほんてきだ",
+    "meaning": "기본적이다",
+    "exJa": "これは基本的なマナーです。",
+    "exKo": "이것은 기본적인 매너입니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_07",
+    "kanji": "偶然",
+    "kana": "ぐうぜん",
+    "meaning": "우연",
+    "exJa": "駅で偶然友達に会いました。",
+    "exKo": "역에서 우연히 친구를 만났습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_08",
+    "kanji": "そっくり",
+    "kana": "そっくり",
+    "meaning": "똑 닮은 모양",
+    "exJa": "娘はお母さんにそっくりですね。",
+    "exKo": "딸이 어머니랑 꼭 닮았네요.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_09",
+    "kanji": "うっかり",
+    "kana": "うっかり",
+    "meaning": "깜빡, 무심코",
+    "exJa": "うっかり鍵を忘れて出ました。",
+    "exKo": "깜빡 열쇠를 잊고 나왔습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_10",
+    "kanji": "癖",
+    "kana": "くせ",
+    "meaning": "버릇, 습관",
+    "exJa": "緊張すると髪を触る癖があります。",
+    "exKo": "긴장하면 머리를 만지는 버릇이 있습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_11",
+    "kanji": "そっと",
+    "kana": "そっと",
+    "meaning": "살며시, 가만히",
+    "exJa": "赤ちゃんが起きないようにそっと歩きました。",
+    "exKo": "아기가 깨지 않게 살며시 걸었습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_12",
+    "kanji": "こっそり",
+    "kana": "こっそり",
+    "meaning": "몰래, 슬쩍",
+    "exJa": "こっそり部屋を出ました。",
+    "exKo": "몰래 방을 나왔습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_13",
+    "kanji": "睡眠",
+    "kana": "すいみん",
+    "meaning": "수면, 잠",
+    "exJa": "十分な睡眠をとることが大切です。",
+    "exKo": "충분한 수면을 취하는 것이 중요합니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_14",
+    "kanji": "映る",
+    "kana": "うつる",
+    "meaning": "비치다, 찍히다",
+    "exJa": "鏡に自分の顔が映っています。",
+    "exKo": "거울에 내 얼굴이 비치고 있습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_15",
+    "kanji": "見かける",
+    "kana": "みかける",
+    "meaning": "우연히 보다, 눈에 띄다",
+    "exJa": "最近、あの人をよく見かけます。",
+    "exKo": "요즘 저 사람을 자주 봅니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_16",
+    "kanji": "済ます",
+    "kana": "すます",
+    "meaning": "끝내다, 마치다",
+    "exJa": "昼ご飯は簡単に済ませました。",
+    "exKo": "점심은 간단히 때웠습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_17",
+    "kanji": "郵便",
+    "kana": "ゆうびん",
+    "meaning": "우편",
+    "exJa": "郵便で書類を送りました。",
+    "exKo": "우편으로 서류를 보냈습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_18",
+    "kanji": "役立つ",
+    "kana": "やくだつ",
+    "meaning": "도움이 되다",
+    "exJa": "このアプリは勉強に役立ちます。",
+    "exKo": "이 앱은 공부에 도움이 됩니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_19",
+    "kanji": "助かる",
+    "kana": "たすかる",
+    "meaning": "살다, 큰 도움이 되다",
+    "exJa": "手伝ってもらって本当に助かりました。",
+    "exKo": "도와주셔서 정말 큰 도움이 되었습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_20",
+    "kanji": "返納",
+    "kana": "へんのう",
+    "meaning": "반납",
+    "exJa": "借りた本を返納しました。",
+    "exKo": "빌린 책을 반납했습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_21",
+    "kanji": "留守番電話",
+    "kana": "るすばんでんわ",
+    "meaning": "자동응답전화",
+    "exJa": "留守番電話にメッセージを残しました。",
+    "exKo": "자동응답전화에 메시지를 남겼습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_22",
+    "kanji": "放す",
+    "kana": "はなす",
+    "meaning": "놓다, 풀어놓다",
+    "exJa": "公園で犬を放さないでください。",
+    "exKo": "공원에서 개를 풀어놓지 마세요.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_23",
+    "kanji": "騒がしい",
+    "kana": "さわがしい",
+    "meaning": "시끄럽다, 소란스럽다",
+    "exJa": "外が急に騒がしくなりました。",
+    "exKo": "밖이 갑자기 시끄러워졌습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_24",
+    "kanji": "会計",
+    "kana": "かいけい",
+    "meaning": "계산, 회계",
+    "exJa": "お会計は別々でお願いします。",
+    "exKo": "계산은 따로 부탁드립니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_25",
+    "kanji": "おごる",
+    "kana": "おごる",
+    "meaning": "한턱내다, 사다",
+    "exJa": "今日は私がコーヒーをおごります。",
+    "exKo": "오늘은 제가 커피를 살게요.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_26",
+    "kanji": "支払う",
+    "kana": "しはらう",
+    "meaning": "지불하다, 치르다",
+    "exJa": "カードで支払うことができますか。",
+    "exKo": "카드로 결제할 수 있나요?",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_27",
+    "kanji": "稼ぐ",
+    "kana": "かせぐ",
+    "meaning": "돈을 벌다",
+    "exJa": "バイトをしてお金を稼ぎます。",
+    "exKo": "아르바이트를 해서 돈을 법니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_28",
+    "kanji": "ぶつける",
+    "kana": "ぶつける",
+    "meaning": "부딪치다",
+    "exJa": "机の角に足をぶつけました。",
+    "exKo": "책상 모서리에 발을 부딪쳤습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_29",
+    "kanji": "転ぶ",
+    "kana": "ころぶ",
+    "meaning": "넘어지다",
+    "exJa": "雨の日に道で転んでしまいました。",
+    "exKo": "비 오는 날 길에서 넘어지고 말았습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_30",
+    "kanji": "困る",
+    "kana": "こまる",
+    "meaning": "곤란하다, 난처하다",
+    "exJa": "道に迷って困っています。",
+    "exKo": "길을 잃어서 곤란해하고 있습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_31",
+    "kanji": "割れる",
+    "kana": "われる",
+    "meaning": "깨지다, 갈라지다",
+    "exJa": "コップが落ちて割れてしまいました。",
+    "exKo": "컵이 떨어져서 깨져 버렸습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_32",
+    "kanji": "苦労",
+    "kana": "くろう",
+    "meaning": "고생, 수고",
+    "exJa": "若い頃はたくさん苦労しました。",
+    "exKo": "젊었을 때는 고생을 많이 했습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_33",
+    "kanji": "やぶる",
+    "kana": "やぶる",
+    "meaning": "찢다, (약속을) 깨다",
+    "exJa": "いらない紙をびりびりやぶりました。",
+    "exKo": "필요 없는 종이를 북북 찢었습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_34",
+    "kanji": "切れる",
+    "kana": "きれる",
+    "meaning": "끊어지다, 다 떨어지다",
+    "exJa": "電気が切れて部屋が暗くなりました。",
+    "exKo": "전기가 끊겨서 방이 어두워졌습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_35",
+    "kanji": "手に入る",
+    "kana": "てにはいる",
+    "meaning": "손에 들어오다, 구하다",
+    "exJa": "やっとコンサートのチケットが手に入りました。",
+    "exKo": "드디어 콘서트 티켓을 손에 넣었습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_36",
+    "kanji": "横になる",
+    "kana": "よこになる",
+    "meaning": "눕다",
+    "exJa": "疲れたので少し横になります。",
+    "exKo": "피곤해서 잠깐 누울게요.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_37",
+    "kanji": "お茶を入れる",
+    "kana": "おちゃをいれる",
+    "meaning": "차를 타다/우리다",
+    "exJa": "お客さんにお茶を入れました。",
+    "exKo": "손님께 차를 내어 드렸습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_38",
+    "kanji": "お腹がすく",
+    "kana": "おなかがすく",
+    "meaning": "배고프다",
+    "exJa": "昼から何も食べていなくてお腹がすきました。",
+    "exKo": "점심부터 아무것도 안 먹어서 배가 고픕니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d18_39",
+    "kanji": "気がつく",
+    "kana": "きがつく",
+    "meaning": "알아차리다, 눈치채다",
+    "exJa": "財布がないことに今気がつきました。",
+    "exKo": "지갑이 없다는 것을 지금 알아차렸습니다.",
+    "tag": "18일차"
+  },
+  {
+    "id": "d19_01",
+    "kanji": "最新",
+    "kana": "さいしん",
+    "meaning": "최신",
+    "exJa": "最新のスマホを買いました。",
+    "exKo": "최신 스마트폰을 샀습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_02",
+    "kanji": "新ただ",
+    "kana": "あらただ",
+    "meaning": "새롭다, 새롭고 신선하다",
+    "exJa": "新たな気持ちで頑張ります。",
+    "exKo": "새로운 마음으로 열심히 하겠습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_03",
+    "kanji": "中古",
+    "kana": "ちゅうこ",
+    "meaning": "중고",
+    "exJa": "中古の自転車を安く買いました。",
+    "exKo": "중고 자전거를 싸게 샀습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_04",
+    "kanji": "商品",
+    "kana": "しょうひん",
+    "meaning": "상품",
+    "exJa": "人気のある商品はすぐ売り切れます。",
+    "exKo": "인기 있는 상품은 금방 품절됩니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_05",
+    "kanji": "短い",
+    "kana": "みじかい",
+    "meaning": "짧다",
+    "exJa": "冬は昼の時間が短いです。",
+    "exKo": "겨울은 낮 시간이 짧습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_06",
+    "kanji": "厚い",
+    "kana": "あつい",
+    "meaning": "두껍다",
+    "exJa": "この辞書はとても厚いです。",
+    "exKo": "이 사전은 아주 두껍습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_07",
+    "kanji": "底",
+    "kana": "そこ",
+    "meaning": "바닥, 밑",
+    "exJa": "カバンの底から鍵が見つかりました。",
+    "exKo": "가방 바닥에서 열쇠가 나왔습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_08",
+    "kanji": "中身",
+    "kana": "なかみ",
+    "meaning": "내용물, 속",
+    "exJa": "箱の中身を確認してください。",
+    "exKo": "상자 내용물을 확인해 주세요.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_09",
+    "kanji": "大きさ",
+    "kana": "おおきさ",
+    "meaning": "크기",
+    "exJa": "ちょうどいい大きさの箱ですね。",
+    "exKo": "딱 좋은 크기의 상자네요.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_10",
+    "kanji": "模様",
+    "kana": "もよう",
+    "meaning": "무늬, 모양",
+    "exJa": "花模様のハンカチをもらいました。",
+    "exKo": "꽃무늬 손수건을 받았습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_11",
+    "kanji": "柄",
+    "kana": "がら",
+    "meaning": "무늬, 패턴",
+    "exJa": "この服の柄がとてもかわいいです。",
+    "exKo": "이 옷의 무늬가 정말 귀엽습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_12",
+    "kanji": "緑",
+    "kana": "みどり",
+    "meaning": "초록, 녹색",
+    "exJa": "公園の緑がきれいです。",
+    "exKo": "공원의 초록빛이 예쁩니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_13",
+    "kanji": "銀色",
+    "kana": "ぎんいろ",
+    "meaning": "은색",
+    "exJa": "銀色のパソコンを使っています。",
+    "exKo": "은색 노트북을 쓰고 있습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_14",
+    "kanji": "材料",
+    "kana": "ざいりょう",
+    "meaning": "재료",
+    "exJa": "ケーキの材料を買ってきました。",
+    "exKo": "케이크 재료를 사 왔습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_15",
+    "kanji": "原料",
+    "kana": "げんりょう",
+    "meaning": "원료",
+    "exJa": "このお酒の原料はお米です。",
+    "exKo": "이 술의 원료는 쌀입니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_16",
+    "kanji": "きつい",
+    "kana": "きつい",
+    "meaning": "꽉 끼다, 힘들다/독하다",
+    "exJa": "この靴は少しきついです。",
+    "exKo": "이 신발은 조금 꽉 낍니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_17",
+    "kanji": "ゆるい",
+    "kana": "ゆるい",
+    "meaning": "헐렁하다, 느슨하다",
+    "exJa": "ズボンが少しゆるいです。",
+    "exKo": "바지가 조금 헐렁합니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_18",
+    "kanji": "満足",
+    "kana": "まんぞく",
+    "meaning": "만족",
+    "exJa": "今回の旅行にはとても満足しています。",
+    "exKo": "이번 여행에는 아주 만족하고 있습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_19",
+    "kanji": "実際",
+    "kana": "じっさい",
+    "meaning": "실제",
+    "exJa": "実際に見ると写真より大きいです。",
+    "exKo": "실제로 보면 사진보다 큽니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_20",
+    "kanji": "種類",
+    "kana": "しゅるい",
+    "meaning": "종류",
+    "exJa": "パンの種類がたくさんあります。",
+    "exKo": "빵 종류가 아주 많습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_21",
+    "kanji": "大量",
+    "kana": "たいりょう",
+    "meaning": "대량",
+    "exJa": "野菜を大量に買いました。",
+    "exKo": "채소를 대량으로 샀습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_22",
+    "kanji": "多様だ",
+    "kana": "たようだ",
+    "meaning": "다양하다",
+    "exJa": "多様な意見が出ています。",
+    "exKo": "다양한 의견이 나오고 있습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_23",
+    "kanji": "上げる",
+    "kana": "あげる",
+    "meaning": "올리다, 높이다",
+    "exJa": "もう少し音量を上げてください。",
+    "exKo": "소리를 조금만 더 올려 주세요.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_24",
+    "kanji": "郵送",
+    "kana": "ゆうそう",
+    "meaning": "우송, 우편 발송",
+    "exJa": "書類は郵送でお送りします。",
+    "exKo": "서류는 우편으로 보내드리겠습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_25",
+    "kanji": "配達",
+    "kana": "はいたつ",
+    "meaning": "배달",
+    "exJa": "荷物が今朝配達されました。",
+    "exKo": "택배가 오늘 아침 배달되었습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_26",
+    "kanji": "扱う",
+    "kana": "あつかう",
+    "meaning": "다루다, 취급하다",
+    "exJa": "壊れやすいので丁寧に扱ってください。",
+    "exKo": "깨지기 쉬우니 조심스럽게 다뤄 주세요.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_27",
+    "kanji": "専用",
+    "kana": "せんよう",
+    "meaning": "전용",
+    "exJa": "ここは女性専用の車両です。",
+    "exKo": "여기는 여성 전용 칸입니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_28",
+    "kanji": "あらゆる",
+    "kana": "あらゆる",
+    "meaning": "온갖, 모든",
+    "exJa": "あらゆる方法を試してみました。",
+    "exKo": "온갖 방법을 다 써 봤습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_29",
+    "kanji": "価格",
+    "kana": "かかく",
+    "meaning": "가격",
+    "exJa": "価格が去年より上がりました。",
+    "exKo": "가격이 작년보다 올랐습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_30",
+    "kanji": "割引",
+    "kana": "わりびき",
+    "meaning": "할인",
+    "exJa": "学生割引で安くなりました。",
+    "exKo": "학생 할인으로 싸졌습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_31",
+    "kanji": "決心",
+    "kana": "けっしん",
+    "meaning": "결심",
+    "exJa": "留学することを決心しました。",
+    "exKo": "유학 가기로 결심했습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_32",
+    "kanji": "交換",
+    "kana": "こうかん",
+    "meaning": "교환",
+    "exJa": "サイズが合わなかったので交換しました。",
+    "exKo": "사이즈가 안 맞아서 교환했습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_33",
+    "kanji": "かかる",
+    "kana": "かかる",
+    "meaning": "걸리다, 들다",
+    "exJa": "修理にお金がたくさんかかります。",
+    "exKo": "수리에 돈이 많이 듭니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_34",
+    "kanji": "発売",
+    "kana": "はつばい",
+    "meaning": "발매, 출시",
+    "exJa": "新しいゲームが来週発売されます。",
+    "exKo": "새 게임이 다음 주에 출시됩니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_35",
+    "kanji": "販売",
+    "kana": "はんばい",
+    "meaning": "판매",
+    "exJa": "この店はパンだけを販売しています。",
+    "exKo": "이 가게는 빵만 판매하고 있습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_36",
+    "kanji": "売れる",
+    "kana": "うれる",
+    "meaning": "팔리다, 잘 팔리다",
+    "exJa": "この本はとてもよく売れています。",
+    "exKo": "이 책은 아주 잘 팔리고 있습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_37",
+    "kanji": "払い戻す",
+    "kana": "はらいもどす",
+    "meaning": "환불하다, 돌려주다",
+    "exJa": "電車の切符を払い戻しました。",
+    "exKo": "기차표를 환불했습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_38",
+    "kanji": "気に入る",
+    "kana": "きにいる",
+    "meaning": "마음에 들다",
+    "exJa": "このバッグがとても気に入りました。",
+    "exKo": "이 가방이 아주 마음에 들었습니다.",
+    "tag": "19일차"
+  },
+  {
+    "id": "d19_39",
+    "kanji": "めったにない",
+    "kana": "めったにない",
+    "meaning": "좀처럼 없다, 드물다",
+    "exJa": "こんなチャンスはめったにありません。",
+    "exKo": "이런 기회는 좀처럼 없습니다.",
+    "tag": "19일차"
+  }
+];
+
+const RATING_LABELS = { 0: "전혀 모름", 1: "가물가물", 2: "고민 정답", 3: "보자마자" };
+
+
+function speakJa(text, btn) {
+  if (!("speechSynthesis" in window)) {
+    if (btn) btn.textContent = "음성 미지원";
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP";
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    if (btn) btn.textContent = "재생 불가";
+  }
+}
+
+function renderKanjiBreakdown(word) {
+  const items = [];
+  if (Array.isArray(word.kanjiInfo) && word.kanjiInfo.length) {
+    word.kanjiInfo.forEach(k => items.push(k));
+  } else {
+    const seen = new Set();
+    for (const ch of (word.kanji || "")) {
+      if (KANJI_DICT[ch] && !seen.has(ch)) {
+        seen.add(ch);
+        items.push({ ch, ...KANJI_DICT[ch] });
+      }
+    }
+  }
+  if (!items.length) return "";
+  return `
+    <div class="kanji-grid">
+      ${items.map(k => `
+        <div class="kanji-box">
+          <div class="kanji-glyph">${k.ch}</div>
+          <div class="kanji-info">
+            <div class="kanji-head-line">
+              <div class="kanji-mean">${k.mean || ""}</div>
+              ${k.rad ? `<span class="kanji-rad">부수 ${k.rad}</span>` : ""}
+            </div>
+            <div class="kanji-reads">
+              <div><span class="read-tag">음독</span>${k.on || "-"}</div>
+              <div><span class="read-tag">훈독</span>${k.kun || "-"}</div>
+            </div>
+            ${k.mem ? `<div class="kanji-mem">연상 · ${k.mem}</div>` : ""}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function resolveDeckName(rawTag) {
+  const p = getPrefs();
+  const renames = p.deckRenames || {};
+  let name = rawTag || "기본";
+  const seen = new Set();
+  while (renames[name] && !seen.has(name)) {
+    seen.add(name);
+    name = renames[name];
+  }
+  return name;
+}
+
+function getAllWords() {
+  const p = getPrefs();
+  const hidden = new Set(p.hiddenIds || []);
+  const words = [];
+  DEFAULT_WORDS.forEach(w => {
+    if (!hidden.has(w.id)) words.push({ ...w, tag: resolveDeckName(w.tag) });
+  });
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("custom:")) {
+      try {
+        const w = JSON.parse(localStorage.getItem(k));
+        if (w && w.id && !hidden.has(w.id)) {
+          words.push({ ...w, tag: resolveDeckName(w.tag || "직접 추가") });
+        }
+      } catch (e) {}
+    }
+  }
+  return words;
+}
+
+function getDeckNames() {
+  const set = new Set();
+  getAllWords().forEach(w => set.add(w.tag || "기본"));
+  return Array.from(set);
+}
+
+function getWordState(id) {
+  try {
+    const raw = localStorage.getItem("word:" + id);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { interval: 0, ease: 2.5, due: 0, reps: 0, lapses: 0, mastery: 0, history: [] };
+}
+
+function saveWordState(id, st) {
+  localStorage.setItem("word:" + id, JSON.stringify(st));
+}
+
+function getPrefs() {
+  try { return JSON.parse(localStorage.getItem("meta:prefs") || "{}"); }
+  catch (e) { return {}; }
+}
+
+function savePrefs(patch) {
+  const next = { ...getPrefs(), ...patch };
+  localStorage.setItem("meta:prefs", JSON.stringify(next));
+}
+
+let prefs = getPrefs();
+let currentMode = prefs.mode === "quiz" ? "quiz" : "flash";
+let activeDeck = prefs.deck || "ALL";
+let recordDeckFilter = "ALL";
+let currentFilter = "all";
+let currentCard = null;
+let studyActive = false;
+let cardStartMs = 0;
+let timerHandle = null;
+let frozenThinkSec = null;
+let quizAnswered = false;
+let quizCorrect = false;
+let revealed = false;
+
+function formatInterval(days) {
+  if (days <= 0) return "1분";
+  if (days < 1) return Math.max(1, Math.round(days * 24)) + "시간";
+  return Math.round(days) + "일";
+}
+
+function nextIntervalDays(st, rating, thinkSec) {
+  if (rating === 0) return 0;
+  if (rating === 1) return 1 / 24; // 1시간
+  let base = st.interval <= 0
+    ? (rating === 3 ? 2 : 8 / 24) // 첫 보자마자 2일, 첫 고민정답 8시간
+    : st.interval * (rating === 3 ? st.ease * 1.25 : st.ease);
+  if (thinkSec > 6 && rating === 2) base = Math.max(8 / 24, base * 0.7);
+  return Math.min(60, Math.round(base * 100) / 100);
+}
+
+function computeMastery(st) {
+  if (!st.history || st.history.length === 0) return { level: 0, label: "미학습", cls: "" };
+  const recent = st.history.slice(-3);
+  const avgSec = recent.reduce((a, b) => a + b.sec, 0) / recent.length;
+  const last = recent[recent.length - 1];
+  if (last.rating === 0) return { level: 0, label: "집중 복습", cls: "m0" };
+  if (st.reps >= 2 && last.rating >= 2 && avgSec <= 3.0) return { level: 3, label: "완전 암기", cls: "m3" };
+  if (last.rating >= 2) return { level: 2, label: "익히는 중", cls: "m2" };
+  return { level: 1, label: "가물가물", cls: "m1" };
+}
+
+function avgThinkTime(st) {
+  if (!st.history || st.history.length === 0) return null;
+  const sum = st.history.reduce((a, b) => a + b.sec, 0);
+  return Math.round((sum / st.history.length) * 10) / 10;
+}
+
+function getStudyPoolWords() {
+  const all = getAllWords();
+  if (activeDeck === "ALL") return all;
+  const filtered = all.filter(w => (w.tag || "기본") === activeDeck);
+  return filtered.length ? filtered : all;
+}
+
+function syncDeckSelect() {
+  const sel = document.getElementById("study-deck-select");
+  const decks = getDeckNames();
+  if (activeDeck !== "ALL" && !decks.includes(activeDeck)) activeDeck = "ALL";
+  sel.innerHTML = `<option value="ALL">전체 덱</option>` +
+    decks.map(d => `<option value="${d}">${d}</option>`).join("");
+  sel.value = activeDeck;
+}
+
+function updateStats() {
+  const words = getStudyPoolWords();
+  const now = Date.now();
+  let dueCount = 0;
+  let masteredCount = 0;
+  let totalSec = 0;
+  let totalHist = 0;
+
+  words.forEach(w => {
+    const st = getWordState(w.id);
+    if (st.due <= now) dueCount++;
+    if (computeMastery(st).level === 3) masteredCount++;
+    (st.history || []).forEach(h => { totalSec += h.sec; totalHist++; });
+  });
+
+  document.getElementById("stat-due").textContent = dueCount;
+  document.getElementById("stat-avg-sec").textContent = totalHist ? (Math.round((totalSec / totalHist) * 10) / 10) + "s" : "-";
+  document.getElementById("stat-mastered").textContent = masteredCount + "/" + words.length;
+}
+
+function stopTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+}
+
+function getElapsedSec() {
+  if (frozenThinkSec !== null) return frozenThinkSec;
+  return Math.round(((performance.now() - cardStartMs) / 1000) * 10) / 10;
+}
+
+function startTimer() {
+  stopTimer();
+  frozenThinkSec = null;
+  cardStartMs = performance.now();
+  const pill = document.getElementById("live-timer");
+  const txt = document.getElementById("timer-text");
+  pill.classList.remove("slow", "hard");
+  txt.textContent = "0.0s";
+  timerHandle = setInterval(() => {
+    const sec = (performance.now() - cardStartMs) / 1000;
+    txt.textContent = sec.toFixed(1) + "s";
+    if (sec >= 6) { pill.classList.add("hard"); pill.classList.remove("slow"); }
+    else if (sec >= 2.5) { pill.classList.add("slow"); }
+  }, 100);
+}
+
+function pickNextCard(forceAny = false) {
+  const words = getStudyPoolWords();
+  const now = Date.now();
+  let pool = words.filter(w => getWordState(w.id).due <= now);
+  if (pool.length === 0 && forceAny) pool = words;
+  if (pool.length === 0) return null;
+  pool.sort((a, b) => getWordState(a.id).due - getWordState(b.id));
+  return pool[0];
+}
+
+function buildQuizChoices(target, allWords) {
+  const others = allWords.filter(w => w.id !== target.id);
+  for (let i = others.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [others[i], others[j]] = [others[j], others[i]];
+  }
+  const picks = [target, ...others.slice(0, 3)];
+  for (let i = picks.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [picks[i], picks[j]] = [picks[j], picks[i]];
+  }
+  return picks;
+}
+
+function renderRatingDock(st, statusText) {
+  const secForLabel = frozenThinkSec !== null ? frozenThinkSec : 0;
+  return `
+    <div class="rating-dock">
+      <div class="rating-dock-head">
+        <span id="dock-status">${statusText}</span>
+        <span>바로 눌러서 기록</span>
+      </div>
+      <div class="rating-grid">
+        ${[0, 1, 2, 3].map(r => {
+          const iv = nextIntervalDays(st, r, secForLabel);
+          return `
+            <button class="rate-btn r${r}" data-rate="${r}">
+              <strong>${RATING_LABELS[r]}</strong>
+              <span>${formatInterval(iv)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function bindRatingButtons(wasCorrectFn) {
+  document.querySelectorAll(".rate-btn").forEach(btn => {
+    btn.onclick = () => {
+      stopTimer();
+      const sec = getElapsedSec();
+      const rating = Number(btn.getAttribute("data-rate"));
+      recordReview(currentCard.id, rating, sec, wasCorrectFn());
+      renderStudyCard(false);
+    };
+  });
+}
+
+function renderStudyCard(forceAny = false) {
+  syncDeckSelect();
+  updateStats();
+  const stage = document.getElementById("study-stage");
+  if (!studyActive) {
+    stopTimer();
+    document.getElementById("timer-text").textContent = "대기";
+    const pool = getStudyPoolWords();
+    const now = Date.now();
+    const dueCount = pool.filter(w => getWordState(w.id).due <= now).length;
+    const deckLabel = activeDeck === "ALL" ? "전체 덱" : activeDeck;
+    stage.innerHTML = `
+      <div class="study-card empty-done">
+        <h3>${deckLabel}</h3>
+        <p>${pool.length}개 단어 중 오늘 복습할 단어가 <strong>${dueCount}개</strong> 있어요.<br>시작을 누르면 첫 카드와 함께 고민 시간이 측정됩니다.</p>
+        <button class="submit-btn" id="btn-start-study" style="width:100%;">공부 시작하기</button>
+      </div>
+    `;
+    document.getElementById("btn-start-study").onclick = () => {
+      studyActive = true;
+      renderStudyCard(dueCount === 0 && pool.length > 0);
+    };
+    return;
+  }
+  currentCard = pickNextCard(forceAny);
+
+  if (!currentCard) {
+    stopTimer();
+    const totalCount = getAllWords().length;
+    if (totalCount === 0) {
+      document.getElementById("timer-text").textContent = "대기";
+      stage.innerHTML = `
+        <div class="study-card empty-done">
+          <h3>단어장이 비어 있어요</h3>
+          <p>사진이나 단어 목록을 채팅으로 보내주시면 바로 덱으로 만들어 드릴게요. 아래에서 직접 추가할 수도 있어요.</p>
+          <button class="next-btn" id="btn-go-add">직접 단어 추가하기</button>
+        </div>
+      `;
+      document.getElementById("btn-go-add").onclick = () => switchTab("add");
+      return;
+    }
+    document.getElementById("timer-text").textContent = "완료";
+    stage.innerHTML = `
+      <div class="study-card empty-done">
+        <h3>이 덱의 오늘 복습을 다 마쳤어요!</h3>
+        <p>고민 시간과 외움 정도가 세부 기록에 저장됐어요.</p>
+        <button class="next-btn" id="btn-study-extra">한 번 더 복습하기</button>
+      </div>
+    `;
+    document.getElementById("btn-study-extra").onclick = () => renderStudyCard(true);
+    return;
+  }
+
+  const st = getWordState(currentCard.id);
+  const m = computeMastery(st);
+  const avg = avgThinkTime(st);
+  quizAnswered = false;
+  quizCorrect = false;
+  revealed = false;
+  startTimer();
+
+  const metaHtml = `
+    <div class="card-top-meta">
+      <span>${currentCard.tag || "N3"} · 복습 ${st.reps}회${avg !== null ? " · 평균 " + avg + "s" : ""}</span>
+      <span class="mastery-chip ${m.cls}">${m.label}</span>
+    </div>
+  `;
+
+  if (currentMode === "flash") {
+    stage.innerHTML = `
+      <div class="study-card">
+        ${metaHtml}
+        <div class="flash-tap-area" id="flash-tap">
+          <div class="word-kanji">${currentCard.kanji}</div>
+          <div class="word-kana" id="flash-kana"></div>
+          <div class="answer-slot" id="answer-slot">
+            <div class="tap-hint">카드를 탭하면 뜻 · 한자 · 예문이 나와요</div>
+          </div>
+        </div>
+      </div>
+      ${renderRatingDock(st, "바로 아는 정도를 누르거나, 탭해서 뜻 확인")}
+    `;
+
+    document.getElementById("flash-tap").onclick = () => {
+      if (!revealed) {
+        revealed = true;
+        stopTimer();
+        frozenThinkSec = Math.round(((performance.now() - cardStartMs) / 1000) * 10) / 10;
+        document.getElementById("timer-text").textContent = frozenThinkSec.toFixed(1) + "s";
+        document.getElementById("dock-status").textContent = "고민 시간 " + frozenThinkSec.toFixed(1) + "초 기록됨";
+        document.getElementById("flash-kana").textContent = currentCard.kana;
+        document.getElementById("answer-slot").innerHTML = `
+          <div class="word-meaning">${currentCard.meaning}</div>
+          ${renderKanjiBreakdown(currentCard)}
+          ${currentCard.exJa ? `
+            <div class="example-compact">
+              <div class="example-ja">${currentCard.exJa}</div>
+              <div class="example-ko">${currentCard.exKo || ""}</div>
+            </div>
+          ` : ""}
+        `;
+      } else {
+        revealed = false;
+        document.getElementById("flash-kana").textContent = "";
+        document.getElementById("answer-slot").innerHTML = `<div class="tap-hint">카드를 탭하면 뜻 · 한자 · 예문이 나와요</div>`;
+      }
+    };
+
+    
+    bindRatingButtons(() => null);
+  } else {
+    const choices = buildQuizChoices(currentCard, getAllWords());
+    stage.innerHTML = `
+      <div class="study-card">
+        ${metaHtml}
+        <div class="flash-tap-area" style="cursor:default;flex:0 0 auto;padding:2px 0 4px;">
+          <div class="word-kanji" style="font-size:28px;">${currentCard.kanji}</div>
+          <div class="word-kana" id="quiz-kana"></div>
+        </div>
+        <div class="quiz-options" id="quiz-options">
+          ${choices.map((c, idx) => `
+            <button class="quiz-btn" data-id="${c.id}">
+              <span class="quiz-num">${idx + 1}</span>
+              <span>${c.meaning}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="quiz-kanji-after" id="quiz-kanji-after"></div>
+      </div>
+      ${renderRatingDock(st, "뜻을 고르면 고민 시간이 측정돼요")}
+    `;
+
+    document.querySelectorAll(".quiz-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        stopTimer();
+        frozenThinkSec = Math.round(((performance.now() - cardStartMs) / 1000) * 10) / 10;
+        document.getElementById("timer-text").textContent = frozenThinkSec.toFixed(1) + "s";
+        const pickedId = btn.getAttribute("data-id");
+        quizCorrect = pickedId === currentCard.id;
+
+        document.querySelectorAll(".quiz-btn").forEach(b => {
+          if (b.getAttribute("data-id") === currentCard.id) b.classList.add("correct");
+          else if (b === btn && !quizCorrect) b.classList.add("wrong");
+        });
+        document.getElementById("quiz-kana").textContent = currentCard.kana;
+        document.getElementById("quiz-kanji-after").innerHTML = renderKanjiBreakdown(currentCard);
+        document.getElementById("dock-status").textContent =
+          (quizCorrect ? "정답!" : "오답 ·") + " 고민 시간 " + frozenThinkSec.toFixed(1) + "초";
+      };
+    });
+
+    
+    bindRatingButtons(() => quizAnswered ? quizCorrect : null);
+  }
+}
+
+function recordReview(id, rating, sec, wasCorrect) {
+  const st = getWordState(id);
+  const ivDays = nextIntervalDays(st, rating, sec);
+  const now = Date.now();
+  const nextDue = rating === 0 ? now + 60 * 1000 : now + ivDays * 24 * 60 * 60 * 1000;
+
+  let ease = st.ease || 2.5;
+  if (rating === 0) ease = Math.max(1.3, ease - 0.2);
+  else if (rating === 1) ease = Math.max(1.3, ease - 0.1);
+  else if (rating === 3) ease = Math.min(3.0, ease + 0.1);
+
+  const history = Array.isArray(st.history) ? st.history.slice(-19) : [];
+  history.push({ ts: now, mode: currentMode, sec, rating, correct: wasCorrect });
+
+  saveWordState(id, {
+    interval: ivDays,
+    ease: Math.round(ease * 100) / 100,
+    due: nextDue,
+    reps: (st.reps || 0) + 1,
+    lapses: (st.lapses || 0) + (rating === 0 ? 1 : 0),
+    mastery: rating,
+    history
+  });
+}
+
+function switchTab(target) {
+  if (target !== "study") {
+    stopTimer();
+    studyActive = false;
+  }
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.getAttribute("data-tab") === target));
+  document.getElementById("app-root").classList.toggle("scrollable", target !== "study");
+  ["study", "decks", "records", "add"].forEach(id => {
+    document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+  });
+  if (target === "decks") renderDecks();
+  if (target === "records") renderRecords();
+  if (target === "study") renderStudyCard(false);
+}
+
+let editingDeck = null;
+let deletingDeck = null;
+
+function renameDeck(oldName, newName) {
+  const trimmed = (newName || "").trim();
+  if (!trimmed || trimmed === oldName) return;
+  const p = getPrefs();
+  const renames = { ...(p.deckRenames || {}) };
+  Object.keys(renames).forEach(k => {
+    if (renames[k] === oldName) renames[k] = trimmed;
+  });
+  renames[oldName] = trimmed;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("custom:")) {
+      try {
+        const w = JSON.parse(localStorage.getItem(k));
+        if (w && resolveDeckName(w.tag || "직접 추가") === oldName) {
+          w.tag = trimmed;
+          localStorage.setItem(k, JSON.stringify(w));
+        }
+      } catch (e) {}
+    }
+  }
+  if (activeDeck === oldName) activeDeck = trimmed;
+  if (recordDeckFilter === oldName) recordDeckFilter = trimmed;
+  savePrefs({ deckRenames: renames, deck: activeDeck });
+}
+
+function deleteDeck(deckName) {
+  const words = getAllWords().filter(w => (w.tag || "기본") === deckName);
+  const p = getPrefs();
+  const hidden = new Set(p.hiddenIds || []);
+  words.forEach(w => {
+    hidden.add(w.id);
+    localStorage.removeItem("custom:" + w.id);
+  });
+  if (activeDeck === deckName) activeDeck = "ALL";
+  if (recordDeckFilter === deckName) recordDeckFilter = "ALL";
+  savePrefs({ hiddenIds: Array.from(hidden), deck: activeDeck });
+}
+
+function renderDecks() {
+  const all = getAllWords();
+  const names = getDeckNames();
+  const now = Date.now();
+  const list = document.getElementById("deck-list");
+
+  const makeCard = (name, key, words) => {
+    let mastered = 0, due = 0;
+    words.forEach(w => {
+      const st = getWordState(w.id);
+      if (st.due <= now) due++;
+      if (computeMastery(st).level === 3) mastered++;
+    });
+    const pct = words.length ? Math.round((mastered / words.length) * 100) : 0;
+    const isSel = activeDeck === key;
+    const isEditing = key !== "ALL" && editingDeck === key;
+    const isDeleting = key !== "ALL" && deletingDeck === key;
+
+    return `
+      <div class="deck-card ${isSel ? "selected" : ""}">
+        <div class="deck-head">
+          <div class="deck-name">${name}</div>
+          <div class="deck-counts">복습 ${due} · 암기 ${mastered}/${words.length}</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        ${isEditing ? `
+          <div class="deck-edit-row">
+            <input class="deck-edit-input" id="deck-rename-input" type="text" value="${name.replace(/"/g, "&quot;")}" placeholder="새 덱 이름" />
+            <button class="deck-btn" data-cancel-edit="1">취소</button>
+            <button class="deck-btn primary" data-save-edit="${key}">저장</button>
+          </div>
+        ` : isDeleting ? `
+          <div class="deck-edit-row">
+            <span style="font-size:12px;color:#c53030;flex:1;">단어 ${words.length}개를 모두 삭제할까요?</span>
+            <button class="deck-btn" data-cancel-del="1">취소</button>
+            <button class="deck-btn danger-solid" data-confirm-del="${key}">삭제 확인</button>
+          </div>
+        ` : `
+          <div class="deck-actions">
+            ${key !== "ALL" ? `<button class="deck-btn danger" data-del="${key}">삭제</button>` : ""}
+            ${key !== "ALL" ? `<button class="deck-btn" data-edit="${key}">이름 수정</button>` : ""}
+            <button class="deck-btn" data-browse="${key}">목록</button>
+            <button class="deck-btn primary" data-study="${key}">학습하기</button>
+          </div>
+        `}
+      </div>
+    `;
+  };
+
+  list.innerHTML = makeCard("전체 덱", "ALL", all) +
+    names.map(n => makeCard(n, n, all.filter(w => (w.tag || "기본") === n))).join("");
+
+  list.querySelectorAll("[data-study]").forEach(b => {
+    b.onclick = () => {
+      activeDeck = b.getAttribute("data-study");
+      savePrefs({ deck: activeDeck });
+      studyActive = true;
+      switchTab("study");
+    };
+  });
+  list.querySelectorAll("[data-browse]").forEach(b => {
+    b.onclick = () => {
+      recordDeckFilter = b.getAttribute("data-browse");
+      switchTab("records");
+    };
+  });
+  list.querySelectorAll("[data-edit]").forEach(b => {
+    b.onclick = () => {
+      editingDeck = b.getAttribute("data-edit");
+      deletingDeck = null;
+      renderDecks();
+      const inp = document.getElementById("deck-rename-input");
+      if (inp) { inp.focus(); inp.select(); }
+    };
+  });
+  list.querySelectorAll("[data-cancel-edit]").forEach(b => {
+    b.onclick = () => { editingDeck = null; renderDecks(); };
+  });
+  list.querySelectorAll("[data-save-edit]").forEach(b => {
+    b.onclick = () => {
+      const oldName = b.getAttribute("data-save-edit");
+      const inp = document.getElementById("deck-rename-input");
+      renameDeck(oldName, inp ? inp.value : "");
+      editingDeck = null;
+      renderDecks();
+    };
+  });
+  list.querySelectorAll("[data-del]").forEach(b => {
+    b.onclick = () => {
+      deletingDeck = b.getAttribute("data-del");
+      editingDeck = null;
+      renderDecks();
+    };
+  });
+  list.querySelectorAll("[data-cancel-del]").forEach(b => {
+    b.onclick = () => { deletingDeck = null; renderDecks(); };
+  });
+  list.querySelectorAll("[data-confirm-del]").forEach(b => {
+    b.onclick = () => {
+      deleteDeck(b.getAttribute("data-confirm-del"));
+      deletingDeck = null;
+      renderDecks();
+    };
+  });
+}
+
+function renderRecords() {
+  const deckChips = document.getElementById("record-deck-chips");
+  const names = getDeckNames();
+  deckChips.innerHTML = `<button class="filter-chip ${recordDeckFilter === "ALL" ? "active" : ""}" data-rdeck="ALL">전체 덱</button>` +
+    names.map(n => `<button class="filter-chip ${recordDeckFilter === n ? "active" : ""}" data-rdeck="${n}">${n}</button>`).join("");
+  deckChips.querySelectorAll("[data-rdeck]").forEach(c => {
+    c.onclick = () => {
+      recordDeckFilter = c.getAttribute("data-rdeck");
+      renderRecords();
+    };
+  });
+
+  const list = document.getElementById("records-list");
+  const words = getAllWords().filter(w => recordDeckFilter === "ALL" || (w.tag || "기본") === recordDeckFilter);
+  const rows = words.map(w => {
+    const st = getWordState(w.id);
+    const m = computeMastery(st);
+    const avg = avgThinkTime(st);
+    return { w, st, m, avg };
+  }).filter(item => {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "unseen") return item.st.reps === 0;
+    if (currentFilter === "weak") return item.st.reps > 0 && (item.m.level <= 1 || (item.avg !== null && item.avg > 5.0));
+    if (currentFilter === "learning") return item.st.reps > 0 && item.m.level === 2;
+    if (currentFilter === "mastered") return item.m.level === 3;
+    return true;
+  });
+
+  rows.sort((a, b) => (b.avg || 0) - (a.avg || 0));
+
+  if (rows.length === 0) {
+    list.innerHTML = `<div class="study-card empty-done"><p>해당 조건의 단어가 아직 없어요.</p></div>`;
+    return;
+  }
+
+  list.innerHTML = rows.map(({ w, st, m, avg }) => {
+    const lastHist = (st.history || []).slice().reverse().slice(0, 5);
+    const histHtml = lastHist.length ? lastHist.map(h => {
+      const d = new Date(h.ts);
+      const tStr = (d.getMonth()+1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+      const modeStr = h.mode === "quiz" ? "퀴즈" : "카드";
+      return `<div class="history-item"><span>${tStr} · ${modeStr}</span><span><strong>${h.sec.toFixed(1)}s</strong> · ${RATING_LABELS[h.rating]}</span></div>`;
+    }).join("") : `<div class="history-item"><span>아직 학습 기록이 없어요.</span></div>`;
+
+    return `
+      <div class="word-row" data-wid="${w.id}">
+        <div class="word-row-head">
+          <div class="word-row-title">
+            <span class="word-row-kanji">${w.kanji}</span>
+            <span class="word-row-kana">${w.kana}</span>
+          </div>
+          <span class="mastery-chip ${m.cls}">${m.label}</span>
+        </div>
+        <div class="word-row-meaning">${w.meaning}</div>
+        <div class="word-row-metrics">
+          <span>${w.tag || "기본"}</span>
+          <span>복습 ${st.reps}회</span>
+          <span>평균 ${avg !== null ? avg + "s" : "-"}</span>
+          <span>오답 ${st.lapses}회</span>
+        </div>
+        <div class="history-panel hidden">${histHtml}</div>
+      </div>
+    `;
+  }).join("");
+
+  list.querySelectorAll(".word-row").forEach(row => {
+    row.onclick = () => row.querySelector(".history-panel").classList.toggle("hidden");
+  });
+}
+
+document.querySelectorAll(".nav-tab").forEach(tab => {
+  tab.onclick = () => switchTab(tab.getAttribute("data-tab"));
+});
+
+document.getElementById("study-deck-select").onchange = (e) => {
+  activeDeck = e.target.value;
+  savePrefs({ deck: activeDeck });
+  renderStudyCard(false);
+};
+
+document.querySelectorAll(".mode-pill").forEach(pill => {
+  if (pill.getAttribute("data-mode") === currentMode) pill.classList.add("active");
+  else pill.classList.remove("active");
+  pill.onclick = () => {
+    currentMode = pill.getAttribute("data-mode");
+    savePrefs({ mode: currentMode });
+    document.querySelectorAll(".mode-pill").forEach(p => p.classList.toggle("active", p === pill));
+    renderStudyCard(false);
+  };
+});
+
+document.querySelectorAll(".filter-chip").forEach(chip => {
+  chip.onclick = () => {
+    currentFilter = chip.getAttribute("data-filter");
+    document.querySelectorAll(".filter-chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderRecords();
+  };
+});
+
+document.getElementById("btn-add-word").onclick = () => {
+  const deck = document.getElementById("in-deck").value.trim() || "직접 추가";
+  const kanji = document.getElementById("in-kanji").value.trim();
+  const kana = document.getElementById("in-kana").value.trim();
+  const meaning = document.getElementById("in-meaning").value.trim();
+  const exJa = document.getElementById("in-ex-ja").value.trim();
+  const exKo = document.getElementById("in-ex-ko").value.trim();
+  const msg = document.getElementById("add-msg");
+
+  if (!kanji || !meaning) {
+    msg.style.color = "var(--vermilion)";
+    msg.textContent = "단어와 뜻은 꼭 입력해 주세요.";
+    return;
+  }
+  const id = "c_" + Date.now();
+  localStorage.setItem("custom:" + id, JSON.stringify({
+    id, kanji, kana: kana || kanji, meaning, exJa, exKo, tag: deck
+  }));
+  ["in-kanji", "in-kana", "in-meaning", "in-ex-ja", "in-ex-ko"].forEach(i => document.getElementById(i).value = "");
+  msg.style.color = "var(--sage)";
+  msg.textContent = "'" + deck + "' 덱에 저장됐어요!";
+  syncDeckSelect();
+  updateStats();
+};
+
+renderStudyCard(false);
+</script>
+</body>
+</html>
