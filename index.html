@@ -3563,19 +3563,19 @@ function nextIntervalDays(st, rating) {
   if (rating === 1) return 1 / 24; // 1시간
   const iv = st.interval || 0;
   if (rating === 2) {
-    // 고민 정답: 6시간 -> 1일 -> 3일 -> 7일 -> 9일 -> 11일 ... 최대 30일
+    // 고민 정답: 6시간 -> 1일 -> 2일 -> 3일 -> 4일 ... 최대 30일
     if (iv < 0.24) return 6 / 24;
     if (iv < 0.99) return 1;
-    if (iv < 2.99) return 3;
-    if (iv < 6.99) return 7;
-    return Math.min(30, Math.round(iv) + 2);
+    return Math.min(30, Math.round(iv) + 1);
   }
-  // 보자마자: 2일 -> 5일 -> 10일 -> 17일 -> 27일 -> 최대 30일
+  // 보자마자: 2일 -> 4일 -> 7일 -> 11일 -> 16일 -> 22일 -> 29일 -> 최대 30일
   if (iv < 1.99) return 2;
-  if (iv < 4.99) return 5;
-  if (iv < 9.99) return 10;
-  if (iv < 16.99) return 17;
-  if (iv < 26.99) return 27;
+  if (iv < 3.99) return 4;
+  if (iv < 6.99) return 7;
+  if (iv < 10.99) return 11;
+  if (iv < 15.99) return 16;
+  if (iv < 21.99) return 22;
+  if (iv < 28.99) return 29;
   return 30;
 }
 
@@ -3755,7 +3755,7 @@ function renderStudyCard(forceAny = false) {
     stage.innerHTML = `
       <div class="study-card empty-done">
         <h3>${deckLabel}</h3>
-        <p>${pool.length}개 단어 중 오늘 복습할 단어가 <strong>${dueCount}개</strong> 있어요.<br>시작을 누르면 첫 카드와 함께 고민 시간이 측정됩니다.</p>
+        <p>${pool.length}개 단어 중 오늘 복습할 단어가 <strong>${dueCount}개</strong> 있어요.<br>시작을 누르면 이번 학습 시간이 측정됩니다.</p>
         <button class="submit-btn" id="btn-start-study" style="width:100%;">공부 시작하기</button>
       </div>
     `;
@@ -3786,7 +3786,7 @@ function renderStudyCard(forceAny = false) {
     stage.innerHTML = `
       <div class="study-card empty-done">
         <h3>이 덱의 오늘 복습을 다 마쳤어요!</h3>
-        <p>고민 시간과 외움 정도가 세부 기록에 저장됐어요.</p>
+        <p>외움 정도와 복습 기록이 세부 기록에 저장됐어요.</p>
         <button class="next-btn" id="btn-study-extra">한 번 더 복습하기</button>
       </div>
     `;
@@ -3804,7 +3804,7 @@ function renderStudyCard(forceAny = false) {
 
   const metaHtml = `
     <div class="card-top-meta">
-      <span>${currentCard.tag || "N3"} · 복습 ${st.reps}회${avg !== null ? " · 평균 " + avg + "s" : ""}</span>
+      <span>${currentCard.tag || "N3"} · 복습 ${st.reps}회</span>
       <span class="mastery-chip ${m.cls}">${m.label}</span>
     </div>
   `;
@@ -3869,7 +3869,7 @@ function renderStudyCard(forceAny = false) {
         </div>
         <div class="quiz-kanji-after" id="quiz-kanji-after"></div>
       </div>
-      ${renderRatingDock(st, "뜻을 고르면 고민 시간이 측정돼요")}
+      ${renderRatingDock(st, "뜻을 골라 주세요")}
     `;
 
     document.querySelectorAll(".quiz-btn").forEach(btn => {
@@ -3888,7 +3888,7 @@ function renderStudyCard(forceAny = false) {
         document.getElementById("quiz-kana").textContent = currentCard.kana;
         document.getElementById("quiz-kanji-after").innerHTML = renderKanjiBreakdown(currentCard);
         document.getElementById("dock-status").textContent =
-          (quizCorrect ? "정답!" : "오답 ·") + " 고민 시간 " + frozenThinkSec.toFixed(1) + "초";
+          (quizCorrect ? "정답! 아는 정도를 눌러 주세요" : "오답 · 아는 정도를 눌러 주세요");
       };
     });
 
@@ -4126,7 +4126,7 @@ function renderRecords() {
       const d = new Date(h.ts);
       const tStr = (d.getMonth()+1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
       const modeStr = h.mode === "quiz" ? "퀴즈" : "카드";
-      return `<div class="history-item"><span>${tStr} · ${modeStr}</span><span><strong>${h.sec.toFixed(1)}s</strong> · ${RATING_LABELS[h.rating]}</span></div>`;
+      return `<div class="history-item"><span>${tStr} · ${modeStr}</span><span>${RATING_LABELS[h.rating]}</span></div>`;
     }).join("") : `<div class="history-item"><span>아직 학습 기록이 없어요.</span></div>`;
 
     return `
@@ -4142,7 +4142,6 @@ function renderRecords() {
         <div class="word-row-metrics">
           <span>${w.tag || "기본"}</span>
           <span>복습 ${st.reps}회</span>
-          <span>평균 ${avg !== null ? avg + "s" : "-"}</span>
           <span>오답 ${st.lapses}회</span>
         </div>
         <div class="history-panel hidden">${histHtml}</div>
