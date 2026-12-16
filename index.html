@@ -3559,11 +3559,17 @@ function formatInterval(days) {
 function nextIntervalDays(st, rating, thinkSec) {
   if (rating === 0) return 0;
   if (rating === 1) return 1 / 24; // 1시간
-  let base = st.interval <= 0
-    ? (rating === 3 ? 2 : 6 / 24) // 첫 보자마자 2일, 첫 고민정답 6시간
-    : st.interval * (rating === 3 ? st.ease * 1.25 : st.ease);
-  if (thinkSec > 6 && rating === 2) base = Math.max(6 / 24, base * 0.7);
-  return Math.min(60, Math.round(base * 1000) / 1000);
+  const ease = st.ease || 2.5;
+  let iv2 = st.interval <= 0 ? 6 / 24 : Math.max(6 / 24, st.interval * ease);
+  if (thinkSec > 6) iv2 = Math.max(6 / 24, iv2 * 0.7);
+  iv2 = Math.min(60, Math.round(iv2 * 1000) / 1000);
+  if (rating === 2) return iv2;
+  let iv3 = st.interval <= 0 ? 2 : Math.max(2, st.interval * ease * 1.25);
+  iv3 = Math.min(60, Math.round(iv3 * 1000) / 1000);
+  if (iv2 >= 1 && Math.round(iv3) <= Math.round(iv2)) {
+    iv3 = Math.min(60, Math.round(iv2) + 1);
+  }
+  return iv3;
 }
 
 function computeMastery(st) {
