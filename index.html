@@ -3560,10 +3560,10 @@ function nextIntervalDays(st, rating, thinkSec) {
   if (rating === 0) return 0;
   if (rating === 1) return 1 / 24; // 1시간
   let base = st.interval <= 0
-    ? (rating === 3 ? 2 : 8 / 24) // 첫 보자마자 2일, 첫 고민정답 8시간
+    ? (rating === 3 ? 2 : 6 / 24) // 첫 보자마자 2일, 첫 고민정답 6시간
     : st.interval * (rating === 3 ? st.ease * 1.25 : st.ease);
-  if (thinkSec > 6 && rating === 2) base = Math.max(8 / 24, base * 0.7);
-  return Math.min(60, Math.round(base * 100) / 100);
+  if (thinkSec > 6 && rating === 2) base = Math.max(6 / 24, base * 0.7);
+  return Math.min(60, Math.round(base * 1000) / 1000);
 }
 
 function computeMastery(st) {
