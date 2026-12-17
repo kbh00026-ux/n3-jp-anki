@@ -736,6 +736,12 @@
   }
   .hidden { display: none !important; }
 
+        #study-stage.write-mode,
+    #study-stage.write-mode * {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
     .write-dock {
       flex-shrink: 0;
       background: var(--card);
@@ -4379,6 +4385,7 @@ function renderStudyCard(forceAny = false) {
   syncDeckSelect();
   updateStats();
   const stage = document.getElementById("study-stage");
+  stage.classList.toggle("write-mode", currentMode === "write");
   if (!studyActive) {
     stopTimer();
     document.getElementById("timer-text").textContent = sessionElapsedMs > 0 ? formatSessionMMSS(sessionElapsedMs) : "대기";
@@ -4560,6 +4567,10 @@ function renderStudyCard(forceAny = false) {
     const endDraw = () => { drawing = false; lastPt = null; };
     canvas.addEventListener("pointerup", endDraw);
     canvas.addEventListener("pointercancel", endDraw);
+    ["touchstart", "touchmove", "touchend"].forEach(ev => {
+      canvas.addEventListener(ev, (e) => { e.preventDefault(); }, { passive: false });
+    });
+    canvas.addEventListener("contextmenu", (e) => { e.preventDefault(); });
 
     document.getElementById("btn-write-clear").onclick = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
