@@ -4484,11 +4484,18 @@ function renderStudyCard(forceAny = false) {
     stage.innerHTML = `
       <div class="study-card">
         ${writeMetaHtml}
-        <div class="flash-tap-area" id="flash-tap">
+        <div class="flash-tap-area" id="flash-tap" style="cursor:default;">
           <div class="word-kanji">${currentCard.kanji}</div>
-          <div class="word-kana" id="flash-kana"></div>
+          <div class="word-kana" id="flash-kana">${currentCard.kana}</div>
           <div class="answer-slot" id="answer-slot">
-            <div class="tap-hint">카드를 탭하면 뜻 · 한자 · 예문이 나와요</div>
+            <div class="word-meaning">${currentCard.meaning}</div>
+            ${renderKanjiBreakdown(currentCard)}
+            ${currentCard.exJa ? `
+              <div class="example-compact">
+                <div class="example-ja">${currentCard.exJa}</div>
+                <div class="example-ko">${currentCard.exKo || ""}</div>
+              </div>
+            ` : ""}
           </div>
         </div>
       </div>
@@ -4507,26 +4514,7 @@ function renderStudyCard(forceAny = false) {
       </div>
     `;
 
-    document.getElementById("flash-tap").onclick = () => {
-      if (!revealed) {
-        revealed = true;
-        document.getElementById("flash-kana").textContent = currentCard.kana;
-        document.getElementById("answer-slot").innerHTML = `
-          <div class="word-meaning">${currentCard.meaning}</div>
-          ${renderKanjiBreakdown(currentCard)}
-          ${currentCard.exJa ? `
-            <div class="example-compact">
-              <div class="example-ja">${currentCard.exJa}</div>
-              <div class="example-ko">${currentCard.exKo || ""}</div>
-            </div>
-          ` : ""}
-        `;
-      } else {
-        revealed = false;
-        document.getElementById("flash-kana").textContent = "";
-        document.getElementById("answer-slot").innerHTML = `<div class="tap-hint">카드를 탭하면 뜻 · 한자 · 예문이 나와요</div>`;
-      }
-    };
+
 
     const canvas = document.getElementById("write-canvas");
     const ctx = canvas.getContext("2d");
