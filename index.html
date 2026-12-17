@@ -4184,6 +4184,61 @@ let studyActive = false;
 let extraReviewMode = false;
 let extraSeenIds = new Set();
 let writeIdx = 0;
+let sessionShuffled = false;
+let sessionOrderIds = [];
+let sessionTotalCount = 0;
+let sessionDoneCount = 0;
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getOrderedStudyPool() {
+  const words = getStudyPoolWords();
+  if (!sessionShuffled || sessionOrderIds.length === 0) return words;
+  const orderMap = new Map(sessionOrderIds.map((id, i) => [id, i]));
+  return words.slice().sort((a, b) => (orderMap.get(a.id) ?? 999999) - (orderMap.get(b.id) ?? 999999));
+}
+
+function askShuffleAndStart(isExtra) {
+  const stage = document.getElementById("study-stage");
+  stage.innerHTML = `
+    <div class="study-card empty-done">
+      <h3>순서를 섞을까요?</h3>
+      <p>이번 학습에만 적용되며,<br>학습이 끝나면 원래 순서로 돌아가요.</p>
+      <button class="next-btn" id="btn-order-orig" style="width:100%;">원래 순서대로</button>
+      <button class="submit-btn" id="btn-order-rand" style="width:100%;margin-top:8px;">랜덤으로 섞기</button>
+    </div>
+  `;
+  const launch = (shuffle) => {
+    const words = getStudyPoolWords();
+    const now = Date.now();
+    const targetWords = (currentMode === "write" || isExtra)
+      ? words
+      : words.filter(w => getWordState(w.id).due <= now);
+    extraReviewMode = isExtra;
+    extraSeenIds.clear();
+    writeIdx = 0;
+    sessionDoneCount = 0;
+    sessionTotalCount = targetWords.length;
+    if (shuffle) {
+      sessionShuffled = true;
+      sessionOrderIds = shuffleArray(words.map(w => w.id));
+    } else {
+      sessionShuffled = false;
+      sessionOrderIds = [];
+    }
+    studyActive = true;
+    renderStudyCard(isExtra);
+  };
+  document.getElementById("btn-order-orig").onclick = () => launch(false);
+  document.getElementById("btn-order-rand").onclick = () => launch(true);
+}
 let cardStartMs = 0;
 let frozenThinkSec = null;
 let sessionStartMs = null;
@@ -4316,18 +4371,22 @@ function startTimer() {
 }
 
 function pickNextCard(forceAny = false) {
-  const words = getStudyPoolWords();
+  const words = getOrderedStudyPool();
   if (words.length === 0) return null;
   if (forceAny || extraReviewMode) {
     let pool = words.filter(w => !extraSeenIds.has(w.id));
     if (pool.length === 0) return null;
-    pool.sort((a, b) => getWordState(a.id).due - getWordState(b.id));
+    if (!sessionShuffled) {
+      pool.sort((a, b) => getWordState(a.id).due - getWordState(b.id));
+    }
     return pool[0];
   }
   const now = Date.now();
   let pool = words.filter(w => getWordState(w.id).due <= now);
   if (pool.length === 0) return null;
-  pool.sort((a, b) => getWordState(a.id).due - getWordState(b.id));
+  if (!sessionShuffled) {
+    pool.sort((a, b) => getWordState(a.id).due - getWordState(b.id));
+  }
   return pool[0];
 }
 
@@ -4375,6 +4434,11 @@ function bindRatingButtons(wasCorrectFn) {
       const sec = getElapsedSec();
       const rating = Number(btn.getAttribute("data-rate"));
       if (extraReviewMode) extraSeenIds.add(currentCard.id);
+      if (sessionShuffled && rating === 0) {
+        sessionOrderIds = sessionOrderIds.filter(id => id !== currentCard.id);
+        sessionOrderIds.push(currentCard.id);
+      }
+      if (rating > 0 || extraReviewMode) sessionDoneCount += 1;
       recordReview(currentCard.id, rating, sec, wasCorrectFn());
       renderStudyCard(extraReviewMode);
     };
@@ -4403,26 +4467,16 @@ function renderStudyCard(forceAny = false) {
     `;
     const btnStart = document.getElementById("btn-start-study");
     if (btnStart) {
-      btnStart.onclick = () => {
-        extraReviewMode = false;
-        extraSeenIds.clear();
-        studyActive = true;
-        renderStudyCard(false);
-      };
+      btnStart.onclick = () => askShuffleAndStart(false);
     }
     const btnExtra = document.getElementById("btn-start-extra");
     if (btnExtra) {
-      btnExtra.onclick = () => {
-        extraReviewMode = true;
-        extraSeenIds.clear();
-        studyActive = true;
-        renderStudyCard(true);
-      };
+      btnExtra.onclick = () => askShuffleAndStart(true);
     }
     return;
   }
   if (currentMode === "write") {
-    const writePool = getStudyPoolWords();
+    const writePool = getOrderedStudyPool();
     if (writePool.length === 0) {
       currentCard = null;
     } else {
@@ -4449,6 +4503,8 @@ function renderStudyCard(forceAny = false) {
       document.getElementById("btn-go-add").onclick = () => switchTab("add");
       return;
     }
+    sessionShuffled = false;
+    sessionOrderIds = [];
     document.getElementById("timer-text").textContent = "완료";
     stage.innerHTML = `
       <div class="study-card empty-done">
@@ -4457,11 +4513,7 @@ function renderStudyCard(forceAny = false) {
         <button class="next-btn" id="btn-study-extra">한 번 더 복습하기</button>
       </div>
     `;
-    document.getElementById("btn-study-extra").onclick = () => {
-      extraReviewMode = true;
-      extraSeenIds.clear();
-      renderStudyCard(true);
-    };
+    document.getElementById("btn-study-extra").onclick = () => askShuffleAndStart(true);
     return;
   }
 
@@ -4473,15 +4525,17 @@ function renderStudyCard(forceAny = false) {
   revealed = false;
   startTimer();
 
+  const progressTotal = Math.max(sessionTotalCount, 1);
+  const progressCur = Math.min(sessionDoneCount + 1, progressTotal);
   const metaHtml = `
     <div class="card-top-meta">
-      <span>${currentCard.tag || "N3"} · 복습 ${st.reps}회</span>
+      <span>${currentCard.tag || "N3"} · 복습 ${st.reps}회 · ${progressCur}/${progressTotal}</span>
       <span class="mastery-chip ${m.cls}">${m.label}</span>
     </div>
   `;
 
   if (currentMode === "write") {
-    const writePool = getStudyPoolWords();
+    const writePool = getOrderedStudyPool();
     const writeMetaHtml = `
       <div class="card-top-meta">
         <span>${currentCard.tag || "N3"} · 쓰기 ${writeIdx + 1}/${writePool.length}</span>
