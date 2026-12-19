@@ -2624,7 +2624,7 @@ function renderKanjiBreakdown(word) {
               <div><span class="read-tag">음독</span>${k.on || "-"}</div>
               <div><span class="read-tag">훈독</span>${k.kun || "-"}</div>
             </div>
-            ${k.mem ? `<div class="kanji-mem">연상 · ${k.mem}</div>` : ""}
+            ${k.mem ? `<div class="kanji-mem">${k.mem}</div>` : ""}
           </div>
         </div>
       `).join("")}
