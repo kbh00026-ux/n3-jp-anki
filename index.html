@@ -3046,9 +3046,11 @@ function renderStudyCard(forceAny = false) {
   revealed = false;
   startTimer();
 
+  const progressCur = sessionTotalCount > 0 ? Math.min(sessionDoneCount + 1, sessionTotalCount) : 0;
+  const progressTxt = sessionTotalCount > 0 ? ` · ${progressCur}/${sessionTotalCount}` : "";
   const metaHtml = `
     <div class="card-top-meta">
-      <span>${currentCard.tag || "N3"} · 복습 ${st.reps}회</span>
+      <span>${currentCard.tag || "N3"} · 복습 ${st.reps}회${progressTxt}</span>
       <span class="mastery-chip ${m.cls}">${m.label}</span>
     </div>
   `;
