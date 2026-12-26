@@ -2784,8 +2784,18 @@ let extraSeenIds = new Set();
 let writeIdx = 0;
 let sessionShuffled = false;
 let sessionOrderIds = [];
-let sessionTotalCount = 0;
-let sessionDoneCount = 0;
+let sessionTargetIds = [];
+let sessionDoneIds = new Set();
+
+function resetSessionState() {
+  extraReviewMode = false;
+  extraSeenIds.clear();
+  writeIdx = 0;
+  sessionShuffled = false;
+  sessionOrderIds = [];
+  sessionTargetIds = [];
+  sessionDoneIds.clear();
+}
 
 function shuffleArray(arr) {
   const copy = arr.slice();
@@ -2822,8 +2832,8 @@ function askShuffleAndStart(isExtra) {
     extraReviewMode = isExtra;
     extraSeenIds.clear();
     writeIdx = 0;
-    sessionDoneCount = 0;
-    sessionTotalCount = targetWords.length;
+    sessionTargetIds = targetWords.map(w => w.id);
+    sessionDoneIds.clear();
     sessionShuffled = shuffle;
     sessionOrderIds = shuffle ? shuffleArray(words.map(w => w.id)) : words.map(w => w.id);
     studyActive = true;
@@ -2905,9 +2915,13 @@ function updateStats() {
   let totalSec = 0;
   let totalHist = 0;
 
+  const pendingSessionSet = (studyActive && !extraReviewMode && sessionTargetIds.length > 0)
+    ? new Set(sessionTargetIds.filter(id => !sessionDoneIds.has(id)))
+    : null;
+
   words.forEach(w => {
     const st = getWordState(w.id);
-    if (st.due <= now) dueCount++;
+    if (st.due <= now || (pendingSessionSet && pendingSessionSet.has(w.id))) dueCount++;
     if (computeMastery(st).level === 3) masteredCount++;
     (st.history || []).forEach(h => { totalSec += h.sec; totalHist++; });
   });
@@ -2979,6 +2993,11 @@ function pickNextCard(forceAny = false) {
   }
   const now = Date.now();
   let pool = words.filter(w => getWordState(w.id).due <= now);
+  if (pool.length === 0 && sessionTargetIds.length > 0) {
+    // 이번 세션에서 '전혀 모름'으로 미룬 단어가 아직 1분 대기 중이면 세션이 끊기지 않고 다시 나오게 함
+    const pendingSet = new Set(sessionTargetIds.filter(id => !sessionDoneIds.has(id)));
+    pool = words.filter(w => pendingSet.has(w.id));
+  }
   if (pool.length === 0) return null;
   if (!sessionShuffled && sessionOrderIds.length === 0) {
     pool.sort((a, b) => getWordState(a.id).due - getWordState(b.id));
@@ -3030,14 +3049,15 @@ function bindRatingButtons(wasCorrectFn) {
       const sec = getElapsedSec();
       const rating = Number(btn.getAttribute("data-rate"));
       if (rating === 0) {
-        sessionTotalCount += 1;
         if (sessionOrderIds.length > 0) {
           sessionOrderIds = sessionOrderIds.filter(id => id !== currentCard.id);
           sessionOrderIds.push(currentCard.id);
         }
+        // '전혀 모름'은 총 개수를 늘리지 않고, 완료 집합에도 넣지 않아 다시 풀도록 함
+        sessionDoneIds.delete(currentCard.id);
       } else {
         if (extraReviewMode) extraSeenIds.add(currentCard.id);
-        sessionDoneCount += 1;
+        sessionDoneIds.add(currentCard.id);
       }
       recordReview(currentCard.id, rating, sec, wasCorrectFn());
       renderStudyCard(extraReviewMode);
@@ -3125,8 +3145,10 @@ function renderStudyCard(forceAny = false) {
   revealed = false;
   startTimer();
 
-  const progressCur = sessionTotalCount > 0 ? Math.min(sessionDoneCount + 1, sessionTotalCount) : 0;
-  const progressTxt = sessionTotalCount > 0 ? ` · ${progressCur}/${sessionTotalCount}` : "";
+  const totalInSession = sessionTargetIds.length;
+  const doneInSession = sessionTargetIds.filter(id => sessionDoneIds.has(id)).length;
+  const progressCur = totalInSession > 0 ? Math.min(doneInSession + 1, totalInSession) : 0;
+  const progressTxt = totalInSession > 0 ? ` · ${progressCur}/${totalInSession}` : "";
   const metaHtml = `
     <div class="card-top-meta">
       <span>${currentCard.tag || "N3"} · 복습 ${st.reps}회${progressTxt}</span>
@@ -3476,7 +3498,8 @@ function renderDecks() {
     b.onclick = () => {
       activeDeck = b.getAttribute("data-study");
       savePrefs({ deck: activeDeck });
-      studyActive = true;
+      resetSessionState();
+      studyActive = false;
       switchTab("study");
     };
   });
@@ -3602,6 +3625,9 @@ document.querySelectorAll(".nav-tab").forEach(tab => {
 document.getElementById("study-deck-select").onchange = (e) => {
   activeDeck = e.target.value;
   savePrefs({ deck: activeDeck });
+  pauseSessionTimer();
+  resetSessionState();
+  studyActive = false;
   renderStudyCard(false);
 };
 
