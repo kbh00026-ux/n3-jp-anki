@@ -3622,6 +3622,7 @@ function renderStudyCard(forceAny = false) {
           <div class="answer-slot" id="answer-slot">
             <div class="word-meaning">${currentCard.meaning}</div>
             ${renderKanjiBreakdown(currentCard)}
+            ${renderMnemonic(currentCard)}
             ${currentCard.exJa ? `
               <div class="example-compact">
                 <div class="example-ja">${currentCard.exJa}</div>
