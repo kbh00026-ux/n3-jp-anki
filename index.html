@@ -62,9 +62,12 @@
     max-width: 720px;
     margin: 0 auto;
     height: 100dvh;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    padding: 10px 14px calc(70px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
+  }
+  .app.is-write {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
   }
   .app.scrollable {
     height: auto;
@@ -3519,6 +3522,7 @@ function renderStudyCard(forceAny = false) {
   updateStats();
   const stage = document.getElementById("study-stage");
   stage.classList.toggle("write-mode", currentMode === "write");
+  document.getElementById("app-root").classList.toggle("is-write", currentMode === "write");
   if (!studyActive) {
     stopTimer();
     document.getElementById("timer-text").textContent = sessionElapsedMs > 0 ? formatSessionMMSS(sessionElapsedMs) : "대기";
@@ -3845,6 +3849,7 @@ function switchTab(target) {
   if (target !== "study") {
     pauseSessionTimer();
     studyActive = false;
+    document.getElementById("app-root").classList.remove("is-write");
   }
   document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.getAttribute("data-tab") === target));
   document.getElementById("app-root").classList.toggle("scrollable", target !== "study");
