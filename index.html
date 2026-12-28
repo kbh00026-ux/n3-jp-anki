@@ -275,13 +275,17 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     text-align: center;
     cursor: pointer;
-    padding: 2px 0;
+    padding: 8px 0 4px;
     min-height: 0;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .flash-tap-area.is-front {
+    justify-content: center;
   }
   .word-head-row {
     display: flex;
@@ -3597,7 +3601,7 @@ function renderStudyCard(forceAny = false) {
     stage.innerHTML = `
       <div class="study-card">
         ${metaHtml}
-        <div class="flash-tap-area" id="flash-tap">
+        <div class="flash-tap-area is-front" id="flash-tap">
           <div class="word-kanji">${currentCard.kanji}</div>
           <div class="word-kana" id="flash-kana"></div>
           <div class="answer-slot" id="answer-slot">
@@ -3608,11 +3612,13 @@ function renderStudyCard(forceAny = false) {
       ${renderRatingDock(st, "바로 아는 정도를 누르거나, 탭해서 뜻 확인")}
     `;
 
-    document.getElementById("flash-tap").onclick = () => {
+    const flashTapEl = document.getElementById("flash-tap");
+    flashTapEl.onclick = () => {
       if (!revealed) {
         revealed = true;
         stopTimer();
         frozenThinkSec = Math.round(((performance.now() - cardStartMs) / 1000) * 10) / 10;
+        flashTapEl.classList.remove("is-front");
         document.getElementById("dock-status").textContent = "뜻 확인 완료 · 아는 정도를 눌러 주세요";
         document.getElementById("flash-kana").textContent = currentCard.kana;
         document.getElementById("answer-slot").innerHTML = `
@@ -3626,10 +3632,13 @@ function renderStudyCard(forceAny = false) {
             </div>
           ` : ""}
         `;
+        flashTapEl.scrollTop = 0;
       } else {
         revealed = false;
+        flashTapEl.classList.add("is-front");
         document.getElementById("flash-kana").textContent = "";
         document.getElementById("answer-slot").innerHTML = `<div class="tap-hint">카드를 탭하면 뜻 · 한자 · 예문이 나와요</div>`;
+        flashTapEl.scrollTop = 0;
       }
     };
 
