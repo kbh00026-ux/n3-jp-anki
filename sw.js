@@ -1,5 +1,5 @@
 /* N3 일본어 안키 Service Worker — 오프라인 지원 (비행기 모드에서도 열림) */
-const CACHE_NAME = 'n3-jp-anki-v1';
+const CACHE_NAME = 'n3-jp-anki-v2';
 
 /* 저장소의 모든 로컬 정적 자산 (100% pre-cache) */
 const PRECACHE = [
